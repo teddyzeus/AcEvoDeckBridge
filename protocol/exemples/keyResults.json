@@ -1,0 +1,51 @@
+[
+  {
+    "type": "keyResult",
+    "id": "k1",
+    "control": "pitLimiter",
+    "action": "toggle",
+    "outcome": "saved",
+    "reason": null,
+    "key": "Ctrl+Shift+S",
+    "conflicts": [],
+    "message": "pitLimiter : Ctrl+Shift+S"
+  },
+  {
+    "type": "keyResult",
+    "id": "k2",
+    "control": "drs",
+    "action": "toggle",
+    "outcome": "saved",
+    "reason": null,
+    "key": "Ctrl+Shift+S",
+    "conflicts": [
+      {
+        "control": "pitLimiter",
+        "action": "toggle"
+      }
+    ],
+    "message": "drs : Ctrl+Shift+S, aussi utilisée par pitLimiter"
+  },
+  {
+    "type": "keyResult",
+    "id": "k3",
+    "control": "drs",
+    "action": "toggle",
+    "outcome": "saved",
+    "reason": null,
+    "key": null,
+    "conflicts": [],
+    "message": "drs : touche effacée"
+  },
+  {
+    "type": "keyResult",
+    "id": "k4",
+    "control": "tc",
+    "action": "increase",
+    "outcome": "rejected",
+    "reason": "reservedKey",
+    "key": "Num*",
+    "conflicts": [],
+    "message": "tc : refusé, touche réservée par Windows ou par les menus"
+  }
+]

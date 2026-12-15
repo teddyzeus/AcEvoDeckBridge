@@ -1,0 +1,101 @@
+[
+  {
+    "type": "result",
+    "id": "c1",
+    "control": "tc",
+    "action": "increase",
+    "outcome": "confirmed",
+    "reason": null,
+    "previous": 6,
+    "value": 7,
+    "message": "tc : 6 -> 7"
+  },
+  {
+    "type": "result",
+    "id": "c2",
+    "control": "lights",
+    "action": "next",
+    "outcome": "confirmed",
+    "reason": null,
+    "previous": 2,
+    "value": 0,
+    "message": "lights : 2 -> 0"
+  },
+  {
+    "type": "result",
+    "id": "c3",
+    "control": "wipers",
+    "action": "increase",
+    "outcome": "noEffect",
+    "reason": null,
+    "previous": 0,
+    "value": 0,
+    "message": "wipers : touche envoyée, aucun changement"
+  },
+  {
+    "type": "result",
+    "id": "c4",
+    "control": "tc",
+    "action": "increase",
+    "outcome": "noEffect",
+    "reason": "oppositeDirection",
+    "previous": 6,
+    "value": 5,
+    "message": "tc : la valeur a bougé dans l'autre sens"
+  },
+  {
+    "type": "result",
+    "id": "c5",
+    "control": "cameraTrack",
+    "action": "pulse",
+    "outcome": "sent",
+    "reason": null,
+    "previous": null,
+    "value": null,
+    "message": "cameraTrack : touche envoyée, effet non vérifiable"
+  },
+  {
+    "type": "result",
+    "id": "c6",
+    "control": "starter",
+    "action": "press",
+    "outcome": "sent",
+    "reason": null,
+    "previous": false,
+    "value": false,
+    "message": "starter : touche enfoncée"
+  },
+  {
+    "type": "result",
+    "id": "c7",
+    "control": "starter",
+    "action": "release",
+    "outcome": "confirmed",
+    "reason": null,
+    "previous": false,
+    "value": true,
+    "message": "starter : non -> oui"
+  },
+  {
+    "type": "result",
+    "id": "c8",
+    "control": "abs",
+    "action": "increase",
+    "outcome": "rejected",
+    "reason": "fixed",
+    "previous": 1,
+    "value": 1,
+    "message": "abs : présent mais fixe sur cette voiture"
+  },
+  {
+    "type": "result",
+    "id": "c9",
+    "control": "pitLimiter",
+    "action": "toggle",
+    "outcome": "rejected",
+    "reason": "noKey",
+    "previous": false,
+    "value": false,
+    "message": "pitLimiter : aucune touche configurée"
+  }
+]

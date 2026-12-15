@@ -1,0 +1,62 @@
+# Build and test on every push and pull request.
+# On a v* tag (for example v0.2.2): build the download package and attach it to a DRAFT GitHub release.
+# A maintainer reviews the draft and publishes it by hand. No secret is used: only the repository's automatic token.
+# Actions are official ones (GitHub), pinned to a commit.
+name: Build
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "8.0.x"
+      - name: Build
+        run: dotnet build bridge/AcEvoBridge.sln -nologo
+      - name: Test
+        run: dotnet test bridge/AcEvoBridge.sln -nologo
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: windows-latest
+    permissions:
+      contents: write # create the draft release and upload its files
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "8.0.x"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+      - name: Package
+        env:
+          TAG: ${{ github.ref_name }}
+        shell: pwsh
+        run: node scripts/package.mjs --tag $env:TAG
+      - name: Draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        shell: pwsh
+        run: |
+          $version = $env:TAG.Substring(1)
+          gh release create $env:TAG --draft --verify-tag --title "AcEvoDeck Bridge $version" `
+            --notes-file "bridge/publication/release-notes-$version.md" `
+            "bridge/publication/AcEvoBridge-$version-win-x64.zip" "bridge/publication/SHA256SUMS.txt"

@@ -1,0 +1,64 @@
+[
+  {
+    "type": "command",
+    "id": "c17",
+    "control": "tc",
+    "action": "increase"
+  },
+  {
+    "type": "command",
+    "id": "c18",
+    "control": "tc",
+    "action": "set",
+    "target": 4
+  },
+  {
+    "type": "setKey",
+    "id": "k1",
+    "control": "pitLimiter",
+    "action": "toggle",
+    "key": {
+      "code": "KeyS",
+      "ctrl": true,
+      "shift": true,
+      "alt": false,
+      "altGr": false
+    }
+  },
+  {
+    "type": "setKey",
+    "id": "k2",
+    "control": "drs",
+    "action": "toggle",
+    "key": "F13"
+  },
+  {
+    "type": "setKey",
+    "id": "k3",
+    "control": "drs",
+    "action": "toggle",
+    "key": null
+  },
+  {
+    "type": "setAssignMode",
+    "enabled": true
+  },
+  {
+    "type": "setCommandsEnabled",
+    "enabled": true
+  },
+  {
+    "type": "ping"
+  },
+  {
+    "type": "demo",
+    "status": "menu"
+  },
+  {
+    "type": "demo",
+    "wheel": {
+      "control": "tc",
+      "action": "increase"
+    }
+  }
+]

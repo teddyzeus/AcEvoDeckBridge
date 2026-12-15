@@ -1,0 +1,97 @@
+{
+  "type": "state",
+  "seq": 42,
+  "commandsEnabled": true,
+  "game": {
+    "status": "driving",
+    "foreground": true,
+    "version": "0.10.1",
+    "sharedMemoryVersion": "1.0",
+    "online": false,
+    "track": "Eifel"
+  },
+  "assign": null,
+  "car": {
+    "model": "Porsche 911 Turbo 3.6 (964)",
+    "maxGears": 5,
+    "hasErs": false
+  },
+  "telemetry": {
+    "speedMps": 0,
+    "gear": 0,
+    "rpm": 0,
+    "maxRpm": 6600,
+    "rpmFraction": 0,
+    "shiftUp": false,
+    "shiftDown": false,
+    "rpmLimiter": false,
+    "ignition": false,
+    "engineRunning": false,
+    "starterActive": false,
+    "autoPitLimiter": false,
+    "tcActive": false,
+    "absActive": false,
+    "escActive": false,
+    "drsAvailable": false,
+    "ersChargeFraction": null,
+    "inPitLane": false,
+    "inPitBox": false,
+    "waterC": 21,
+    "fuel": {
+      "liters": 92,
+      "capacityLiters": 92,
+      "fraction": 1,
+      "litersPerLap": null,
+      "lapsRemaining": null
+    },
+    "lap": {
+      "currentMs": 0,
+      "lastMs": null,
+      "bestMs": null,
+      "predictedMs": null,
+      "deltaMs": null,
+      "valid": true,
+      "count": 0,
+      "current": null,
+      "total": null
+    },
+    "race": {
+      "position": null,
+      "cars": null
+    },
+    "tyres": [
+      {
+        "temperatureC": 22,
+        "pressureKpa": 172,
+        "brakeTemperatureC": 22,
+        "temperatureNormalized": null,
+        "pressureNormalized": null,
+        "brakeTemperatureNormalized": null
+      },
+      {
+        "temperatureC": 22,
+        "pressureKpa": 172,
+        "brakeTemperatureC": 22,
+        "temperatureNormalized": null,
+        "pressureNormalized": null,
+        "brakeTemperatureNormalized": null
+      },
+      {
+        "temperatureC": 22,
+        "pressureKpa": 179,
+        "brakeTemperatureC": 22,
+        "temperatureNormalized": null,
+        "pressureNormalized": null,
+        "brakeTemperatureNormalized": null
+      },
+      {
+        "temperatureC": 22,
+        "pressureKpa": 179,
+        "brakeTemperatureC": 22,
+        "temperatureNormalized": null,
+        "pressureNormalized": null,
+        "brakeTemperatureNormalized": null
+      }
+    ]
+  }
+}

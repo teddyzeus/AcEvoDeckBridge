@@ -1,0 +1,14 @@
+{
+  "type": "hello",
+  "protocol": 1,
+  "bridge": {
+    "name": "AcEvoBridge",
+    "version": "0.2.1",
+    "mode": "game",
+    "features": [
+      "keys",
+      "target",
+      "assign"
+    ]
+  }
+}

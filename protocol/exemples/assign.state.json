@@ -1,0 +1,18 @@
+{
+  "type": "state",
+  "seq": 1,
+  "commandsEnabled": true,
+  "game": {
+    "status": "menu",
+    "foreground": true,
+    "version": "0.10.1",
+    "sharedMemoryVersion": "1.0",
+    "online": false,
+    "track": "Eifel"
+  },
+  "assign": {
+    "remainingS": 287
+  },
+  "car": null,
+  "telemetry": null
+}

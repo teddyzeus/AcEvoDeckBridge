@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RootNamespace>AcEvoBridge</RootNamespace>
+    <Version>0.2.2</Version>
+    <AssemblyTitle>AcEvoDeck Bridge</AssemblyTitle>
+    <Product>AcEvoDeck Bridge</Product>
+    <Description>Connects Assetto Corsa EVO to the AcEvoDeck Stream Deck plugin</Description>
+    <Authors>teddyzeus</Authors>
+    <Company>teddyzeus</Company>
+    <Copyright>Copyright (c) 2026 teddyzeus, MIT License</Copyright>
+    <RepositoryUrl>https://github.com/teddyzeus/AcEvoDeckBridge</RepositoryUrl>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Seule l'icône (Tray.cs) se sert de Windows Forms. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AcEvoBridge.Tests" />
+  </ItemGroup>
+
+</Project>

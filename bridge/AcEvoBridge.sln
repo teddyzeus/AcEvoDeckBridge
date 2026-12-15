@@ -1,0 +1,36 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{B969D50A-EB5B-423D-B679-5D5A303B98EA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AcEvoBridge", "src\AcEvoBridge\AcEvoBridge.csproj", "{B94040C2-1A56-4060-A6C4-C9B48FCC5BF4}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{CF8A8E88-13D1-466B-8A41-C7075812E53F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "AcEvoBridge.Tests", "tests\AcEvoBridge.Tests\AcEvoBridge.Tests.csproj", "{C771106C-840A-48DD-B4B6-EACB18D01285}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B94040C2-1A56-4060-A6C4-C9B48FCC5BF4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B94040C2-1A56-4060-A6C4-C9B48FCC5BF4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B94040C2-1A56-4060-A6C4-C9B48FCC5BF4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B94040C2-1A56-4060-A6C4-C9B48FCC5BF4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C771106C-840A-48DD-B4B6-EACB18D01285}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C771106C-840A-48DD-B4B6-EACB18D01285}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C771106C-840A-48DD-B4B6-EACB18D01285}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C771106C-840A-48DD-B4B6-EACB18D01285}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B94040C2-1A56-4060-A6C4-C9B48FCC5BF4} = {B969D50A-EB5B-423D-B679-5D5A303B98EA}
+		{C771106C-840A-48DD-B4B6-EACB18D01285} = {CF8A8E88-13D1-466B-8A41-C7075812E53F}
+	EndGlobalSection
+EndGlobal

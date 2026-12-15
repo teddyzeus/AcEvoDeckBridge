@@ -1,0 +1,16 @@
+{
+  "type": "state",
+  "seq": 1,
+  "commandsEnabled": true,
+  "game": {
+    "status": "closed",
+    "foreground": false,
+    "version": null,
+    "sharedMemoryVersion": null,
+    "online": null,
+    "track": null
+  },
+  "assign": null,
+  "car": null,
+  "telemetry": null
+}

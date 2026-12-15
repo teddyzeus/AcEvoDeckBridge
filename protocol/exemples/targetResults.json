@@ -1,0 +1,46 @@
+[
+  {
+    "type": "result",
+    "id": "t1",
+    "control": "tc",
+    "action": "set",
+    "outcome": "confirmed",
+    "reason": null,
+    "previous": 6,
+    "value": 4,
+    "message": "tc : 6 -> 4"
+  },
+  {
+    "type": "result",
+    "id": "t2",
+    "control": "tc",
+    "action": "set",
+    "outcome": "rejected",
+    "reason": "offlineOnly",
+    "previous": 6,
+    "value": 6,
+    "message": "tc : refusé, hors ligne seulement"
+  },
+  {
+    "type": "result",
+    "id": "t3",
+    "control": "tc",
+    "action": "set",
+    "outcome": "stopped",
+    "reason": "externalChange",
+    "previous": 6,
+    "value": 7,
+    "message": "tc : arrêté à 7, valeur changée au volant"
+  },
+  {
+    "type": "result",
+    "id": "t4",
+    "control": "tc",
+    "action": "set",
+    "outcome": "rejected",
+    "reason": "outOfRange",
+    "previous": 6,
+    "value": 6,
+    "message": "tc : refusé, cible hors des bornes de la voiture"
+  }
+]

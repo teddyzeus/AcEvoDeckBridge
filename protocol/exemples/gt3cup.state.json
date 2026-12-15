@@ -1,0 +1,97 @@
+{
+  "type": "state",
+  "seq": 42,
+  "commandsEnabled": true,
+  "game": {
+    "status": "driving",
+    "foreground": true,
+    "version": "0.10.1",
+    "sharedMemoryVersion": "1.0",
+    "online": false,
+    "track": "Eifel"
+  },
+  "assign": null,
+  "car": {
+    "model": "Porsche 911 GT3 Cup (992)",
+    "maxGears": 6,
+    "hasErs": false
+  },
+  "telemetry": {
+    "speedMps": 46.7,
+    "gear": 4,
+    "rpm": 7120,
+    "maxRpm": 8750,
+    "rpmFraction": 0.81,
+    "shiftUp": false,
+    "shiftDown": false,
+    "rpmLimiter": false,
+    "ignition": true,
+    "engineRunning": true,
+    "starterActive": false,
+    "autoPitLimiter": false,
+    "tcActive": false,
+    "absActive": false,
+    "escActive": false,
+    "drsAvailable": false,
+    "ersChargeFraction": null,
+    "inPitLane": false,
+    "inPitBox": false,
+    "waterC": 88,
+    "fuel": {
+      "liters": 42.5,
+      "capacityLiters": 100,
+      "fraction": 0.425,
+      "litersPerLap": 3.4,
+      "lapsRemaining": 12.5
+    },
+    "lap": {
+      "currentMs": 63250,
+      "lastMs": 121480,
+      "bestMs": 120910,
+      "predictedMs": 121100,
+      "deltaMs": 190,
+      "valid": true,
+      "count": 3,
+      "current": 4,
+      "total": 15
+    },
+    "race": {
+      "position": 4,
+      "cars": 18
+    },
+    "tyres": [
+      {
+        "temperatureC": 82.5,
+        "pressureKpa": 182.7,
+        "brakeTemperatureC": 410,
+        "temperatureNormalized": null,
+        "pressureNormalized": null,
+        "brakeTemperatureNormalized": null
+      },
+      {
+        "temperatureC": 84.1,
+        "pressureKpa": 184.1,
+        "brakeTemperatureC": 425,
+        "temperatureNormalized": null,
+        "pressureNormalized": null,
+        "brakeTemperatureNormalized": null
+      },
+      {
+        "temperatureC": 79.8,
+        "pressureKpa": 179.3,
+        "brakeTemperatureC": 320,
+        "temperatureNormalized": null,
+        "pressureNormalized": null,
+        "brakeTemperatureNormalized": null
+      },
+      {
+        "temperatureC": 80.6,
+        "pressureKpa": 180,
+        "brakeTemperatureC": 331,
+        "temperatureNormalized": null,
+        "pressureNormalized": null,
+        "brakeTemperatureNormalized": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,434 @@
+{
+  "type": "controls",
+  "car": "Porsche 911 GT3 Cup (992)",
+  "items": [
+    {
+      "id": "tc",
+      "family": "setting",
+      "availability": "adjustable",
+      "value": 6,
+      "min": 0,
+      "max": 12,
+      "text": null,
+      "keys": {
+        "increase": "Num*",
+        "decrease": "Num/"
+      }
+    },
+    {
+      "id": "tcCut",
+      "family": "setting",
+      "availability": "absent",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "increase": null,
+        "decrease": null
+      }
+    },
+    {
+      "id": "abs",
+      "family": "setting",
+      "availability": "adjustable",
+      "value": 5,
+      "min": 0,
+      "max": 11,
+      "text": null,
+      "keys": {
+        "increase": "Home",
+        "decrease": "End"
+      }
+    },
+    {
+      "id": "esc",
+      "family": "setting",
+      "availability": "absent",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "increase": null,
+        "decrease": null
+      }
+    },
+    {
+      "id": "brakeBias",
+      "family": "setting",
+      "availability": "adjustable",
+      "value": 0.56,
+      "min": 0.45,
+      "max": 0.6,
+      "text": null,
+      "keys": {
+        "increase": null,
+        "decrease": null
+      }
+    },
+    {
+      "id": "ebb",
+      "family": "setting",
+      "availability": "absent",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "increase": null,
+        "decrease": null
+      }
+    },
+    {
+      "id": "engineMap",
+      "family": "setting",
+      "availability": "absent",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "increase": null,
+        "decrease": null
+      }
+    },
+    {
+      "id": "performanceMode",
+      "family": "setting",
+      "availability": "absent",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "increase": null,
+        "decrease": null
+      }
+    },
+    {
+      "id": "ersRecharge",
+      "family": "setting",
+      "availability": "absent",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "increase": null,
+        "decrease": null
+      }
+    },
+    {
+      "id": "ersDeployment",
+      "family": "setting",
+      "availability": "absent",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "increase": null,
+        "decrease": null
+      }
+    },
+    {
+      "id": "diffPower",
+      "family": "setting",
+      "availability": "absent",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "increase": null,
+        "decrease": null
+      }
+    },
+    {
+      "id": "diffCoast",
+      "family": "setting",
+      "availability": "absent",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "increase": null,
+        "decrease": null
+      }
+    },
+    {
+      "id": "wipers",
+      "family": "setting",
+      "availability": "adjustable",
+      "value": 0,
+      "min": 0,
+      "max": 3,
+      "text": null,
+      "keys": {
+        "increase": null,
+        "decrease": null
+      }
+    },
+    {
+      "id": "lights",
+      "family": "cycle",
+      "availability": "adjustable",
+      "value": 0,
+      "min": 0,
+      "max": 2,
+      "text": null,
+      "keys": {
+        "next": "A",
+        "increase": "A",
+        "decrease": null
+      }
+    },
+    {
+      "id": "ignition",
+      "family": "toggle",
+      "availability": "adjustable",
+      "value": true,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "toggle": "I"
+      }
+    },
+    {
+      "id": "pitLimiter",
+      "family": "toggle",
+      "availability": "adjustable",
+      "value": false,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "toggle": null
+      }
+    },
+    {
+      "id": "ersHeat",
+      "family": "toggle",
+      "availability": "absent",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "toggle": null
+      }
+    },
+    {
+      "id": "ersOvertake",
+      "family": "toggle",
+      "availability": "absent",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "toggle": null
+      }
+    },
+    {
+      "id": "drs",
+      "family": "toggle",
+      "availability": "absent",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "toggle": null
+      }
+    },
+    {
+      "id": "rainLights",
+      "family": "toggle",
+      "availability": "adjustable",
+      "value": false,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "toggle": "R"
+      }
+    },
+    {
+      "id": "indicatorLeft",
+      "family": "toggle",
+      "availability": "adjustable",
+      "value": false,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "toggle": null
+      }
+    },
+    {
+      "id": "indicatorRight",
+      "family": "toggle",
+      "availability": "adjustable",
+      "value": false,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "toggle": null
+      }
+    },
+    {
+      "id": "hazards",
+      "family": "toggle",
+      "availability": "adjustable",
+      "value": false,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "toggle": "E"
+      }
+    },
+    {
+      "id": "starter",
+      "family": "hold",
+      "availability": "adjustable",
+      "value": true,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "press": "J",
+        "release": "J"
+      }
+    },
+    {
+      "id": "flash",
+      "family": "hold",
+      "availability": "adjustable",
+      "value": false,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "press": null,
+        "release": null
+      }
+    },
+    {
+      "id": "lookLeft",
+      "family": "hold",
+      "availability": "unknown",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "press": null,
+        "release": null
+      }
+    },
+    {
+      "id": "lookRight",
+      "family": "hold",
+      "availability": "unknown",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "press": null,
+        "release": null
+      }
+    },
+    {
+      "id": "lookBack",
+      "family": "hold",
+      "availability": "unknown",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "press": null,
+        "release": null
+      }
+    },
+    {
+      "id": "retractableLights",
+      "family": "pulse",
+      "availability": "unknown",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "pulse": null
+      }
+    },
+    {
+      "id": "cameraDriving",
+      "family": "pulse",
+      "availability": "unknown",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "pulse": "F1"
+      }
+    },
+    {
+      "id": "cameraOnboard",
+      "family": "pulse",
+      "availability": "unknown",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "pulse": "F6"
+      }
+    },
+    {
+      "id": "cameraOnboardFree",
+      "family": "pulse",
+      "availability": "unknown",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "pulse": "F2"
+      }
+    },
+    {
+      "id": "cameraTrack",
+      "family": "pulse",
+      "availability": "unknown",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "pulse": "F3"
+      }
+    },
+    {
+      "id": "cameraHelicopter",
+      "family": "pulse",
+      "availability": "unknown",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "pulse": "F5"
+      }
+    }
+  ]
+}

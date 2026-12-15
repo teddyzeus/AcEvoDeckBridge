@@ -1,0 +1,1028 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "acevodeck-protocole-v1",
+  "title": "AcEvoDeck, protocole bridge - plugin v1",
+  "description": "Les champs inconnus sont ignorés. fromBridge : messages du bridge ; fromPlugin : messages du plugin.",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/fromBridge"
+    },
+    {
+      "$ref": "#/$defs/fromPlugin"
+    }
+  ],
+  "$defs": {
+    "hello": {
+      "type": "object",
+      "required": [
+        "type",
+        "protocol",
+        "bridge"
+      ],
+      "properties": {
+        "type": {
+          "const": "hello"
+        },
+        "protocol": {
+          "const": 1
+        },
+        "bridge": {
+          "type": "object",
+          "required": [
+            "name",
+            "version",
+            "mode"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "version": {
+              "type": "string"
+            },
+            "mode": {
+              "enum": [
+                "game",
+                "demo"
+              ]
+            },
+            "features": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "telemetry": {
+      "type": "object",
+      "required": [
+        "speedMps",
+        "gear",
+        "rpm",
+        "maxRpm",
+        "rpmFraction",
+        "shiftUp",
+        "shiftDown",
+        "rpmLimiter",
+        "ignition",
+        "engineRunning",
+        "starterActive",
+        "autoPitLimiter",
+        "tcActive",
+        "absActive",
+        "escActive",
+        "drsAvailable",
+        "ersChargeFraction",
+        "inPitLane",
+        "inPitBox",
+        "waterC",
+        "fuel",
+        "lap",
+        "race",
+        "tyres"
+      ],
+      "properties": {
+        "speedMps": {
+          "type": "number"
+        },
+        "gear": {
+          "type": "integer",
+          "minimum": -1
+        },
+        "rpm": {
+          "type": "integer"
+        },
+        "maxRpm": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "rpmFraction": {
+          "type": "number"
+        },
+        "shiftUp": {
+          "type": "boolean"
+        },
+        "shiftDown": {
+          "type": "boolean"
+        },
+        "rpmLimiter": {
+          "type": "boolean"
+        },
+        "ignition": {
+          "type": "boolean"
+        },
+        "engineRunning": {
+          "type": "boolean"
+        },
+        "starterActive": {
+          "type": "boolean"
+        },
+        "autoPitLimiter": {
+          "type": "boolean"
+        },
+        "tcActive": {
+          "type": "boolean"
+        },
+        "absActive": {
+          "type": "boolean"
+        },
+        "escActive": {
+          "type": "boolean"
+        },
+        "drsAvailable": {
+          "type": "boolean"
+        },
+        "ersChargeFraction": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "inPitLane": {
+          "type": "boolean"
+        },
+        "inPitBox": {
+          "type": "boolean"
+        },
+        "waterC": {
+          "type": "number"
+        },
+        "fuel": {
+          "type": "object",
+          "required": [
+            "liters",
+            "capacityLiters",
+            "fraction",
+            "litersPerLap",
+            "lapsRemaining"
+          ],
+          "properties": {
+            "liters": {
+              "type": "number"
+            },
+            "capacityLiters": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "fraction": {
+              "type": "number"
+            },
+            "litersPerLap": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "lapsRemaining": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "lap": {
+          "type": "object",
+          "required": [
+            "currentMs",
+            "lastMs",
+            "bestMs",
+            "predictedMs",
+            "deltaMs",
+            "valid",
+            "count",
+            "current",
+            "total"
+          ],
+          "properties": {
+            "currentMs": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "lastMs": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "bestMs": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "predictedMs": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "deltaMs": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "valid": {
+              "type": "boolean"
+            },
+            "count": {
+              "type": "integer"
+            },
+            "current": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "total": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "race": {
+          "type": "object",
+          "required": [
+            "position",
+            "cars"
+          ],
+          "properties": {
+            "position": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            },
+            "cars": {
+              "type": [
+                "integer",
+                "null"
+              ]
+            }
+          }
+        },
+        "tyres": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "required": [
+              "temperatureC",
+              "pressureKpa",
+              "brakeTemperatureC",
+              "temperatureNormalized",
+              "pressureNormalized",
+              "brakeTemperatureNormalized"
+            ],
+            "properties": {
+              "temperatureC": {
+                "type": "number"
+              },
+              "pressureKpa": {
+                "type": "number"
+              },
+              "brakeTemperatureC": {
+                "type": "number"
+              },
+              "temperatureNormalized": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "pressureNormalized": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "brakeTemperatureNormalized": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "type",
+        "seq",
+        "commandsEnabled",
+        "game",
+        "car",
+        "telemetry"
+      ],
+      "properties": {
+        "type": {
+          "const": "state"
+        },
+        "seq": {
+          "type": "integer"
+        },
+        "commandsEnabled": {
+          "type": "boolean"
+        },
+        "game": {
+          "type": "object",
+          "required": [
+            "status",
+            "foreground",
+            "version",
+            "sharedMemoryVersion",
+            "online",
+            "track"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "closed",
+                "unsupported",
+                "menu",
+                "replay",
+                "paused",
+                "spectator",
+                "driving"
+              ]
+            },
+            "foreground": {
+              "type": "boolean"
+            },
+            "version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sharedMemoryVersion": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "online": {
+              "type": [
+                "boolean",
+                "null"
+              ]
+            },
+            "track": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "car": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "model",
+                "maxGears",
+                "hasErs"
+              ],
+              "properties": {
+                "model": {
+                  "type": "string"
+                },
+                "maxGears": {
+                  "type": "integer"
+                },
+                "hasErs": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        },
+        "telemetry": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/telemetry"
+            }
+          ]
+        },
+        "assign": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "required": [
+                "remainingS"
+              ],
+              "properties": {
+                "remainingS": {
+                  "type": "integer",
+                  "minimum": 0
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "control": {
+      "type": "object",
+      "required": [
+        "id",
+        "family",
+        "availability",
+        "value",
+        "min",
+        "max",
+        "text",
+        "keys"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "setting",
+            "toggle",
+            "cycle",
+            "pulse",
+            "hold"
+          ]
+        },
+        "availability": {
+          "enum": [
+            "adjustable",
+            "fixed",
+            "absent",
+            "unknown"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "min": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "keys": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "increase",
+              "decrease",
+              "toggle",
+              "next",
+              "pulse",
+              "press",
+              "release"
+            ]
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "minProperties": 1
+        }
+      }
+    },
+    "controls": {
+      "type": "object",
+      "required": [
+        "type",
+        "car",
+        "items"
+      ],
+      "properties": {
+        "type": {
+          "const": "controls"
+        },
+        "car": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/control"
+          }
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "control",
+        "action",
+        "outcome",
+        "reason",
+        "previous",
+        "value",
+        "message"
+      ],
+      "properties": {
+        "type": {
+          "const": "result"
+        },
+        "id": {
+          "type": "string"
+        },
+        "control": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "confirmed",
+            "noEffect",
+            "sent",
+            "rejected",
+            "stopped"
+          ]
+        },
+        "reason": {
+          "enum": [
+            null,
+            "unknownControl",
+            "unsupportedAction",
+            "commandsDisabled",
+            "gameClosed",
+            "unsupportedVersion",
+            "notDriving",
+            "absent",
+            "fixed",
+            "noKey",
+            "atLimit",
+            "ignitionOff",
+            "engineRunning",
+            "gameNotForeground",
+            "busy",
+            "notPressed",
+            "sendFailed",
+            "oppositeDirection",
+            "offlineOnly",
+            "outOfRange",
+            "atTarget",
+            "superseded",
+            "stopRequested",
+            "externalChange",
+            "overshoot",
+            "stepLimit",
+            "carChanged",
+            "clientGone"
+          ]
+        },
+        "previous": {
+          "type": [
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "value": {
+          "type": [
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "pong": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "pong"
+        }
+      }
+    },
+    "error": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "code",
+        "message"
+      ],
+      "properties": {
+        "type": {
+          "const": "error"
+        },
+        "id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "code": {
+          "enum": [
+            "badRequest",
+            "notDemo"
+          ]
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "command": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "control",
+        "action"
+      ],
+      "properties": {
+        "type": {
+          "const": "command"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "control": {
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "increase",
+            "decrease",
+            "toggle",
+            "next",
+            "pulse",
+            "press",
+            "release",
+            "set"
+          ]
+        },
+        "target": {
+          "type": "number"
+        }
+      },
+      "if": {
+        "properties": {
+          "action": {
+            "const": "set"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "target"
+        ]
+      }
+    },
+    "setCommandsEnabled": {
+      "type": "object",
+      "required": [
+        "type",
+        "enabled"
+      ],
+      "properties": {
+        "type": {
+          "const": "setCommandsEnabled"
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "ping": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "ping"
+        }
+      }
+    },
+    "demo": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "const": "demo"
+        },
+        "car": {
+          "enum": [
+            "gt3cup",
+            "964",
+            "sf25"
+          ]
+        },
+        "status": {
+          "enum": [
+            "closed",
+            "unsupported",
+            "menu",
+            "replay",
+            "paused",
+            "spectator",
+            "driving"
+          ]
+        },
+        "foreground": {
+          "type": "boolean"
+        },
+        "online": {
+          "type": "boolean"
+        },
+        "wheel": {
+          "type": "object",
+          "required": [
+            "control",
+            "action"
+          ],
+          "properties": {
+            "control": {
+              "type": "string"
+            },
+            "action": {
+              "enum": [
+                "increase",
+                "decrease",
+                "toggle",
+                "next",
+                "pulse",
+                "press",
+                "release"
+              ]
+            }
+          }
+        }
+      }
+    },
+    "fromBridge": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/hello"
+        },
+        {
+          "$ref": "#/$defs/state"
+        },
+        {
+          "$ref": "#/$defs/controls"
+        },
+        {
+          "$ref": "#/$defs/result"
+        },
+        {
+          "$ref": "#/$defs/pong"
+        },
+        {
+          "$ref": "#/$defs/error"
+        },
+        {
+          "$ref": "#/$defs/keyResult"
+        }
+      ]
+    },
+    "fromPlugin": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/command"
+        },
+        {
+          "$ref": "#/$defs/setCommandsEnabled"
+        },
+        {
+          "$ref": "#/$defs/ping"
+        },
+        {
+          "$ref": "#/$defs/demo"
+        },
+        {
+          "$ref": "#/$defs/setKey"
+        },
+        {
+          "$ref": "#/$defs/setAssignMode"
+        }
+      ]
+    },
+    "setKey": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "control",
+        "action",
+        "key"
+      ],
+      "properties": {
+        "type": {
+          "const": "setKey"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "control": {
+          "type": "string"
+        },
+        "action": {
+          "enum": [
+            "increase",
+            "decrease",
+            "toggle",
+            "next",
+            "pulse",
+            "press",
+            "release"
+          ]
+        },
+        "key": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            {
+              "type": "object",
+              "required": [
+                "code"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "ctrl": {
+                  "type": "boolean"
+                },
+                "shift": {
+                  "type": "boolean"
+                },
+                "alt": {
+                  "type": "boolean"
+                },
+                "altGr": {
+                  "type": "boolean"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "keyResult": {
+      "type": "object",
+      "required": [
+        "type",
+        "id",
+        "control",
+        "action",
+        "outcome",
+        "reason",
+        "key",
+        "conflicts",
+        "message"
+      ],
+      "properties": {
+        "type": {
+          "const": "keyResult"
+        },
+        "id": {
+          "type": "string"
+        },
+        "control": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "outcome": {
+          "enum": [
+            "saved",
+            "rejected"
+          ]
+        },
+        "reason": {
+          "enum": [
+            null,
+            "unknownControl",
+            "unsupportedAction",
+            "invalidKey",
+            "reservedKey",
+            "configInvalid",
+            "saveFailed"
+          ]
+        },
+        "key": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "control",
+              "action"
+            ],
+            "properties": {
+              "control": {
+                "type": "string"
+              },
+              "action": {
+                "enum": [
+                  "increase",
+                  "decrease",
+                  "toggle",
+                  "next",
+                  "pulse",
+                  "press",
+                  "release"
+                ]
+              }
+            }
+          }
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    },
+    "setAssignMode": {
+      "type": "object",
+      "required": [
+        "type",
+        "enabled"
+      ],
+      "properties": {
+        "type": {
+          "const": "setAssignMode"
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
