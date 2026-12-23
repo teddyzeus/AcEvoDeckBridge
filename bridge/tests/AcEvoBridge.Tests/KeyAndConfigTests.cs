@@ -76,11 +76,11 @@ public sealed class KeyTests
     }
 
     [Fact]
-    public void Le_catalogue_compte_48_controles_et_des_touches_lisibles_sans_doublon()
+    public void Le_catalogue_compte_49_controles_et_des_touches_lisibles_sans_doublon()
     {
         var slots = Catalog.All.SelectMany(c => c.Slots).ToList();
-        Assert.Equal(48, slots.Count);
-        Assert.Equal(48, slots.Distinct().Count());
+        Assert.Equal(49, slots.Count);
+        Assert.Equal(49, slots.Distinct().Count());
 
         var chords = new List<KeyChord>();
         foreach (var control in Catalog.All)
@@ -105,10 +105,10 @@ public sealed class ConfigTests
         var config = BridgeConfig.Parse(BridgeConfig.DefaultJson(), warnings.Add);
         Assert.Empty(warnings);
         Assert.Equal((18766, true, 80, false), (config.Port, config.CommandsEnabled, config.TapMs, config.DetectSpectator));
-        Assert.Equal(48, config.Keys.Count);
+        Assert.Equal(49, config.Keys.Count);
         Assert.Equal("Ctrl+Shift+2", config.KeyFor(Catalog.Find("tc")!, "increase")!.Label);
         Assert.Equal("Ctrl+Shift+1", config.KeyFor(Catalog.Find("tc")!, "decrease")!.Label);
-        Assert.Equal("A", config.KeyFor(Catalog.Find("lights")!, "next")!.Label);
+        Assert.Equal("Ctrl+Shift+A", config.KeyFor(Catalog.Find("lights")!, "next")!.Label);
         Assert.Equal("Ctrl+Shift+C", config.KeyFor(Catalog.Find("lights")!, "decrease")!.Label);
     }
 
@@ -130,7 +130,7 @@ public sealed class ConfigTests
             var path = Path.Combine(folder, "bridge.json");
             var config = new ConfigFile(path, _ => { });
             Assert.True(File.Exists(path));
-            Assert.Equal(48, config.Current.Keys.Count);
+            Assert.Equal(49, config.Current.Keys.Count);
 
             Save("""{ "keys": { "pitLimiter": "Ctrl+Maj+S" } }""", 1);
             Assert.Equal("Ctrl+Shift+S", config.Current.Keys.Single().Value.Label);

@@ -8,7 +8,7 @@
 // Nothing is sent anywhere. Requires Node.js 22 or later and the .NET 8 SDK, on Windows.
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { crc32, deflateRawSync } from "node:zlib";
 
@@ -22,6 +22,8 @@ const exe = path.join(output, "AcEvoBridge.exe");
 
 /** Text files of the package, as named inside the zip. */
 const TEXTS = ["README.md", "docs/installation-fr.md", "LICENSE", "THIRD-PARTY-NOTICES.md", "CHANGELOG.md"];
+/** Images of the guide, copied as they are, so that it shows them outside GitHub too. */
+const IMAGES = existsSync(path.join(docs, "docs", "images")) ? readdirSync(path.join(docs, "docs", "images")).filter((name) => name.endsWith(".png")).sort().map((name) => `docs/images/${name}`) : [];
 
 function refuse(problems) {
 	console.error(`Package refused, nothing written:\n${problems.map((problem) => `  - ${problem}`).join("\n")}`);
@@ -128,7 +130,7 @@ const sha256 = (data) => createHash("sha256").update(data).digest("hex");
 const exeData = readFileSync(exe);
 const zipName = `AcEvoBridge-${version}-win-x64.zip`;
 const zipData = zip(
-	[{ name: "AcEvoBridge.exe", data: exeData }, ...TEXTS.map((name) => ({ name, data: Buffer.from(texts.get(name), "utf8") }))],
+	[{ name: "AcEvoBridge.exe", data: exeData }, ...TEXTS.map((name) => ({ name, data: Buffer.from(texts.get(name), "utf8") })), ...IMAGES.map((name) => ({ name, data: readFileSync(path.join(docs, name)) }))],
 	statSync(exe).mtime,
 );
 const sums = { [zipName]: sha256(zipData), "AcEvoBridge.exe": sha256(exeData) };

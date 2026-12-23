@@ -80,7 +80,8 @@ public sealed class VersionAndLanguageTests
         Assert.True(options.Version);
         Assert.False(options.Help);
         Assert.Equal($"AcEvoDeck Bridge {ProjectVersion()}", Options.VersionLine);
-        Assert.Contains("--version", Options.Usage);
+        Assert.Contains("--version", ConsoleText.French.Usage);
+        Assert.Contains("--version", ConsoleText.English.Usage);
     }
 
     /// <summary>La version lue par le programme est celle du .csproj, en trois nombres.</summary>

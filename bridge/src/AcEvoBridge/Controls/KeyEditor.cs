@@ -46,21 +46,19 @@ internal sealed class KeyEditor(Func<BridgeConfig> config, Func<ControlDef, stri
 
         KeyResult Answer(string? reason, string? key, IReadOnlyList<KeyConflict> conflicts)
         {
-            var detail = reason is not null ? $"refusé, {Explain(reason)}"
-                : key is null ? "touche effacée"
-                : key + (conflicts.Count == 0 ? "" : $", aussi utilisée par {string.Join(", ", conflicts.Select(c => c.Control))}");
-            log($"Touche de {request.Control} {request.Action} : {detail}.");
-            return new KeyResult(request.Id, request.Control, request.Action, reason, key, conflicts, $"{request.Control} : {detail}");
+            // Le champ « message » du protocole reste en français ; le journal suit la langue de Windows.
+            log(LogLine(request, reason, key, conflicts, ConsoleText.Current));
+            return new KeyResult(request.Id, request.Control, request.Action, reason, key, conflicts,
+                $"{request.Control} : {Detail(reason, key, conflicts, ConsoleText.French)}");
         }
     }
 
-    private static string Explain(string reason) => reason switch
-    {
-        "unknownControl" => "contrôle inconnu",
-        "unsupportedAction" => "cette action n'a pas de touche",
-        "invalidKey" => "touche inconnue",
-        "reservedKey" => "touche réservée par Windows ou par les menus",
-        "configInvalid" => "bridge.json contient une faute",
-        _ => "bridge.json n'a pas pu être écrit",
-    };
+    /// <summary>Ligne du journal pour une réponse à « setKey », dans la langue de <paramref name="text"/>.</summary>
+    internal static string LogLine(ClientMessage.SetKey request, string? reason, string? key, IReadOnlyList<KeyConflict> conflicts, ConsoleText text) =>
+        text.KeyChoice(request.Control, request.Action, Detail(reason, key, conflicts, text));
+
+    private static string Detail(string? reason, string? key, IReadOnlyList<KeyConflict> conflicts, ConsoleText text) =>
+        reason is not null ? text.Refused(text.ExplainKey(reason))
+        : key is null ? text.KeyCleared
+        : key + (conflicts.Count == 0 ? "" : text.AlsoUsedBy(string.Join(", ", conflicts.Select(c => c.Control))));
 }

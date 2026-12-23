@@ -9,7 +9,8 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <RootNamespace>AcEvoBridge</RootNamespace>
-    <Version>0.2.2</Version>
+    <Version>0.2.4</Version>
+    <ApplicationIcon>AcEvoBridge.ico</ApplicationIcon>
     <AssemblyTitle>AcEvoDeck Bridge</AssemblyTitle>
     <Product>AcEvoDeck Bridge</Product>
     <Description>Connects Assetto Corsa EVO to the AcEvoDeck Stream Deck plugin</Description>

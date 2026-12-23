@@ -17,14 +17,14 @@ catch (ArgumentException exception)
 {
     ConsoleWindow.UseParent();
     Console.Error.WriteLine(exception.Message);
-    Console.Error.WriteLine(Options.Usage);
+    Console.Error.WriteLine(ConsoleText.Current.Usage);
     return 2;
 }
 
 if (options.Help || options.Version)
 {
     ConsoleWindow.UseParent();
-    Console.WriteLine(options.Help ? Options.Usage : Options.VersionLine);
+    Console.WriteLine(options.Help ? ConsoleText.Current.Usage : Options.VersionLine);
     return 0;
 }
 
@@ -37,7 +37,7 @@ if (automated)
 }
 
 using var log = new Log(Path.Combine(Path.GetDirectoryName(Path.GetFullPath(options.ConfigPath))!, "logs"));
-log.Write($"AcEvoDeck Bridge {BridgeHost.AppVersion}, mode {(options.Demo ? "DÉMO : données factices, aucune touche envoyée" : "jeu")}.");
+log.Write(ConsoleText.Current.Started(BridgeHost.AppVersion, options.Demo));
 
 var config = new ConfigFile(options.ConfigPath, log.Write, readOnly: options.Demo);
 var port = options.Port ?? config.Current.Port;
@@ -82,20 +82,20 @@ static void OpenInNotepad(string path)
 {
     if (!File.Exists(path))
     {
-        throw new FileNotFoundException($"{path} n'existe pas encore (la démo ne le crée pas)");
+        throw new FileNotFoundException(ConsoleText.Current.FileMissing(path));
     }
 
     using var notepad = Process.Start(new ProcessStartInfo("notepad.exe") { ArgumentList = { path } });
 }
 
-Console.WriteLine("Ctrl+C pour arrêter.");
+Console.WriteLine(ConsoleText.Current.StopHint);
 if (demo is null || !hasConsole)
 {
     quit.Wait();
 }
 else
 {
-    Console.WriteLine(DemoKeys.Help);
+    Console.WriteLine(ConsoleText.Current.DemoHelp);
     while (!quit.Wait(100))
     {
         while (Console.KeyAvailable)
@@ -113,48 +113,35 @@ internal sealed record Options(bool Demo, bool RealKeys, string Car, int? Port, 
     /// <summary>Réponse à --version.</summary>
     public static string VersionLine => $"AcEvoDeck Bridge {BridgeHost.AppVersion}";
 
-    public const string Usage = """
-        Options :
-          (aucune)          lit Assetto Corsa EVO et envoie les touches demandées par le plugin ; icône près de l'horloge
-          --demo            jeu factice : aucune touche n'est envoyée, le jeu n'est pas nécessaire
-          --car <voiture>   voiture de départ de la démo : gt3cup, 964 ou sf25
-          --real-keys       démo : seules les touches de la configuration sont assignées
-          --port <numéro>   port, à la place de celui de la configuration
-          --console         ouvre une fenêtre qui montre le journal (toujours ouverte en démo)
-          --config <fichier> autre fichier de configuration
-          --version         écrit la version et quitte
-          --help            cette aide
-        """;
-
-    public static Options Parse(string[] args)
+    /// <summary>Lit la ligne de commande ; erreurs rédigées dans la langue de <paramref name="text"/> (celle de Windows par défaut).</summary>
+    public static Options Parse(string[] args, ConsoleText? text = null)
     {
+        text ??= ConsoleText.Current;
         var options = new Options(false, false, "gt3cup", null, Path.Combine(BridgeConfig.DefaultFolder, "bridge.json"), false, false);
         for (var i = 0; i < args.Length; i++)
         {
-            string Next() => ++i < args.Length ? args[i] : throw new ArgumentException($"Il manque une valeur après {args[i - 1]}.");
+            string Next() => ++i < args.Length ? args[i] : throw new ArgumentException(text.MissingValue(args[i - 1]));
             options = args[i] switch
             {
                 "--demo" => options with { Demo = true },
                 "--real-keys" => options with { RealKeys = true },
                 "--console" => options with { ShowConsole = true },
                 "--car" => options with { Car = Next() },
-                "--port" => options with { Port = int.TryParse(Next(), out var port) && port is >= 0 and <= 65535 ? port : throw new ArgumentException("Port invalide.") },
+                "--port" => options with { Port = int.TryParse(Next(), out var port) && port is >= 0 and <= 65535 ? port : throw new ArgumentException(text.InvalidPort) },
                 "--config" => options with { ConfigPath = Next() },
                 "--help" or "-h" => options with { Help = true },
                 "--version" or "-v" => options with { Version = true },
-                var other => throw new ArgumentException($"Option inconnue : {other}"),
+                var other => throw new ArgumentException(text.UnknownOption(other)),
             };
         }
 
-        return options.Car is "gt3cup" or "964" or "sf25" ? options : throw new ArgumentException($"Voiture de démo inconnue : {options.Car}");
+        return options.Car is "gt3cup" or "964" or "sf25" ? options : throw new ArgumentException(text.UnknownDemoCar(options.Car));
     }
 }
 
-/// <summary>Touches de la fenêtre du bridge, en démo.</summary>
+/// <summary>Touches de la fenêtre du bridge, en démo (aide : <see cref="ConsoleText.DemoHelp"/>).</summary>
 internal static class DemoKeys
 {
-    public const string Help = "Démo : 1 = 911 GT3 Cup, 2 = 964, 3 = SF25, P = pause, F = premier plan, O = en ligne, J = jeu fermé, V = version inconnue,\n       H = hors piste (menus), T = TC + fait au volant.";
-
     public static void Handle(char key, DemoSource demo, Action<string> log)
     {
         switch (char.ToLowerInvariant(key))
@@ -169,11 +156,11 @@ internal static class DemoKeys
             case 't': demo.TurnWheel(Catalog.Find("tc")!, Actions.Increase); break;
             case 'f':
                 demo.IsGameForeground = !demo.IsGameForeground;
-                log($"Démo : ACE {(demo.IsGameForeground ? "au premier plan" : "en arrière-plan")}.");
+                log(ConsoleText.Current.DemoForeground(demo.IsGameForeground));
                 break;
             case 'o':
                 demo.Online = !demo.Online;
-                log($"Démo : {(demo.Online ? "en ligne" : "hors ligne")}.");
+                log(ConsoleText.Current.DemoOnline(demo.Online));
                 break;
         }
     }

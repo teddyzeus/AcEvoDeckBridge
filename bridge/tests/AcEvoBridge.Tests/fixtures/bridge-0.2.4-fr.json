@@ -1,0 +1,64 @@
+// Configuration du bridge AcEvoDeck. Enregistrez ce fichier : les touches sont relues aussitôt, sans redémarrer.
+// Le bridge ne change rien dans ACE : il faut la même touche ici et dans le menu Contrôles du jeu (colonne clavier).
+{
+  "port": 18766,               // à changer aussi dans le plugin ; demande un redémarrage du bridge
+  "commandsEnabled": true,     // false : lecture seule, aucune touche envoyée
+  "tapMs": 80,                 // durée d'un appui bref, en millisecondes
+  "detectSpectator": false,    // true : refuser les commandes quand la caméra suit une autre voiture (à vérifier en jeu ; redémarrage)
+
+  // Touches conseillées : assignez les mêmes dans ACE, ou mettez ici celles que vous y avez déjà.
+  // "" = aucune touche : la commande est refusée.
+  // Exemples : "K", "F5", "Num+", "Home", "Ctrl+Shift+S" (Maj, Origine, Fin, Suppr... sont acceptés).
+  // "Code:KeyQ" ou "Scan:10" : touche désignée par sa position ; c'est ainsi que le plugin écrit les lettres captées.
+  "keys": {
+    "tc-": "Ctrl+Shift+1",                     // Antipatinage (TC)
+    "tc+": "Ctrl+Shift+2",                     // Antipatinage (TC)
+    "tcCut-": "Ctrl+Shift+3",                  // Antipatinage TC Cut
+    "tcCut+": "Ctrl+Shift+4",                  // Antipatinage TC Cut
+    "abs-": "Ctrl+Shift+5",                    // ABS
+    "abs+": "Ctrl+Shift+6",                    // ABS
+    "esc-": "Ctrl+Shift+7",                    // ESC
+    "esc+": "Ctrl+Shift+8",                    // ESC
+    "brakeBias-": "Ctrl+Num-",                 // Répartition du freinage : arrière (-), avant (+)
+    "brakeBias+": "Ctrl+Num+",                 // Répartition du freinage : arrière (-), avant (+)
+    "ebb-": "Ctrl+Shift+9",                    // EBB
+    "ebb+": "Ctrl+Shift+0",                    // EBB
+    "engineMap-": "Ctrl+Shift+K",              // Cartographie moteur
+    "engineMap+": "Ctrl+Shift+L",              // Cartographie moteur
+    "performanceMode-": "Ctrl+Shift+O",        // Mode performance
+    "performanceMode+": "Ctrl+Shift+P",        // Mode performance
+    "ersRecharge-": "Ctrl+Shift+F",            // ERS Recharging Map
+    "ersRecharge+": "Ctrl+Shift+G",            // ERS Recharging Map
+    "ersDeployment-": "Ctrl+Shift+T",          // ERS Deployment Map
+    "ersDeployment+": "Ctrl+Shift+Y",          // ERS Deployment Map
+    "diffPower-": "Ctrl+Shift+Delete",         // Différentiel, puissance
+    "diffPower+": "Ctrl+Shift+Insert",         // Différentiel, puissance
+    "diffCoast-": "Ctrl+Shift+End",            // Différentiel, glisse
+    "diffCoast+": "Ctrl+Shift+Home",           // Différentiel, glisse
+    "wipers-": "Ctrl+Shift+W",                 // Essuie-glaces
+    "wipers+": "Ctrl+Shift+X",                 // Essuie-glaces
+    "lights-": "Ctrl+Shift+C",                 // Feux
+    "lights+": "Ctrl+Shift+A",                 // Feux
+    "ignition": "Ctrl+Shift+I",                // Activer/désactiver allumage
+    "pitLimiter": "Ctrl+Shift+S",              // Limiteur de stand
+    "ersHeat": "Ctrl+Shift+H",                 // Charge thermique ERS
+    "ersOvertake": "Ctrl+Shift+B",             // Dépassement ERS
+    "drs": "Ctrl+Shift+D",                     // DRS
+    "rainLights": "Ctrl+Shift+Z",              // Lumières de pluie
+    "indicatorLeft": "Ctrl+Shift+F10",         // Indicateur de direction gauche
+    "indicatorRight": "Ctrl+Shift+F11",        // Indicateur de direction droit
+    "hazards": "Ctrl+Shift+E",                 // Feux de détresse
+    "starter": "Ctrl+Shift+J",                 // Démarreur
+    "flash": "Ctrl+Shift+U",                   // Appels de phares
+    "horn": "Ctrl+Shift+F12",                  // Klaxon
+    "lookLeft": "Ctrl+Num4",                   // Regarder à gauche
+    "lookRight": "Ctrl+Num6",                  // Regarder à droite
+    "lookBack": "Ctrl+Num5",                   // Regarder derrière
+    "retractableLights": "Ctrl+Shift+N",       // Phares rétractables
+    "cameraDriving": "F1",                     // Caméra pilotable
+    "cameraOnboard": "F6",                     // Caméra à bord
+    "cameraOnboardFree": "F2",                 // Vue libre à bord
+    "cameraTrack": "F3",                       // Caméra circuit
+    "cameraHelicopter": "F5"                   // Caméra hélicoptère
+  }
+}

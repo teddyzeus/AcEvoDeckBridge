@@ -81,7 +81,7 @@ internal sealed class BridgeHost : IDisposable
     public BridgeSummary Summary => new(
         _demo is not null, _frame.Status, _frame.Car?.Model, _foreground, CommandsEnabled(), _assign.RemainingS, _server.ClientCount, _commands.LastProblem);
 
-    public void StopAssign() => _assign.Stop("demandé depuis l'icône");
+    public void StopAssign() => _assign.Stop(ConsoleText.Current.FromIcon);
 
     /// <summary>Première lecture, puis ouverture du port. Renvoie false si le port est pris.</summary>
     public bool Start()
@@ -155,7 +155,7 @@ internal sealed class BridgeHost : IDisposable
                 if (_lastError != exception.Message)
                 {
                     _lastError = exception.Message;
-                    _log($"Erreur de lecture : {exception}");
+                    _log(ConsoleText.Current.ReadError(exception.ToString()));
                 }
             }
         }
@@ -167,23 +167,27 @@ internal sealed class BridgeHost : IDisposable
         var foreground = _controls.IsGameForeground;
         if (frame.Status != _frame.Status || frame.Car?.Model != _frame.Car?.Model)
         {
-            _log($"Jeu : {Describe(frame)}.");
+            _log(ConsoleText.Current.Game(Describe(frame)));
         }
 
         _foreground = foreground;
         _frame = frame;
     }
 
-    private static string Describe(GameFrame frame) => frame.Status switch
+    private static string Describe(GameFrame frame, ConsoleText? text = null)
     {
-        GameStatus.Closed => "fermé",
-        GameStatus.Unsupported => $"version de la mémoire partagée inconnue ({frame.SharedMemoryVersion ?? "?"}), commandes coupées",
-        GameStatus.Menu => "lancé, hors piste",
-        GameStatus.Replay => "replay",
-        GameStatus.Paused => "pause",
-        GameStatus.Spectator => "voiture d'un autre",
-        _ => "en conduite",
-    } + (frame.Car is null ? "" : $", {frame.Car.Model}");
+        text ??= ConsoleText.Current;
+        return frame.Status switch
+        {
+            GameStatus.Closed => text.Closed,
+            GameStatus.Unsupported => text.UnsupportedVersion(frame.SharedMemoryVersion ?? "?"),
+            GameStatus.Menu => text.Menu,
+            GameStatus.Replay => text.Replay,
+            GameStatus.Paused => text.Paused,
+            GameStatus.Spectator => text.Spectator,
+            _ => text.Driving,
+        } + (frame.Car is null ? "" : $", {frame.Car.Model}");
+    }
 
     private void Publish()
     {
@@ -244,7 +248,7 @@ internal sealed class BridgeHost : IDisposable
 
             case ClientMessage.SetCommandsEnabled change:
                 _enabledByClients = change.Enabled;
-                _log(change.Enabled ? "Commandes permises par le plugin." : "Commandes coupées par le plugin.");
+                _log(ConsoleText.Current.CommandsByPlugin(change.Enabled));
                 SendState(client);
                 break;
 
@@ -255,7 +259,7 @@ internal sealed class BridgeHost : IDisposable
                 }
                 else
                 {
-                    _assign.Stop("demandé par le plugin");
+                    _assign.Stop(ConsoleText.Current.FromPlugin);
                 }
 
                 SendState(client);

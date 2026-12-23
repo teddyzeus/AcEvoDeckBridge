@@ -44,8 +44,8 @@ internal sealed class CommandProcessor : IDisposable
     private const int SettleMs = 60;
     private const double Epsilon = 1e-6;
 
-    /// <summary>Pas au plus pour une valeur cible.</summary>
-    internal const int MaxSteps = 15;
+    /// <summary>Tolérance des comparaisons d'une valeur cible : la répartition est une fraction relue en flottant.</summary>
+    internal const double TargetTolerance = 1e-4;
 
     private readonly Func<GameFrame> _frame;
     private readonly IGameControls _controls;
@@ -72,10 +72,11 @@ internal sealed class CommandProcessor : IDisposable
     /// <param name="Assign">Frappe pour le menu du jeu, demandée pendant l'assistant d'assignation.</param>
     private sealed record Queued(CommandRequest Request, ControlDef Control, Action<CommandResult> Reply, long At, TargetRun? Run, bool Assign);
 
-    private sealed class TargetRun(long client, string control, double target)
+    private sealed class TargetRun(long client, ControlDef control, double target)
     {
         public long Client { get; } = client;
-        public string Control { get; } = control;
+        public string Control { get; } = control.Id;
+        public ControlDef Def { get; } = control;
         public double Target { get; } = target;
 
         /// <summary>Non null : plus aucun pas.</summary>
@@ -187,7 +188,7 @@ internal sealed class CommandProcessor : IDisposable
 
             if (request.Action == Actions.Set)
             {
-                _run = run = new TargetRun(request.Client, control.Id, request.Target!.Value);
+                _run = run = new TargetRun(request.Client, control, request.Target!.Value);
             }
 
             return true;
@@ -224,9 +225,9 @@ internal sealed class CommandProcessor : IDisposable
             var frame = _frame();
             hold.Changed |= HasChanged(hold.Before, Capabilities.StateOf(hold.Control, frame));
 
-            var why = Environment.TickCount64 - hold.PressedAt >= hold.Control.MaxHoldMs ? "durée maximale atteinte"
-                : frame.Status != GameStatus.Driving ? "fin de la conduite"
-                : !_controls.IsGameForeground ? "ACE n'est plus au premier plan"
+            var why = Environment.TickCount64 - hold.PressedAt >= hold.Control.MaxHoldMs ? ConsoleText.Current.MaxHoldReached
+                : frame.Status != GameStatus.Driving ? ConsoleText.Current.DrivingEnded
+                : !_controls.IsGameForeground ? ConsoleText.Current.NoLongerForeground
                 : null;
             if (why is not null)
             {
@@ -257,7 +258,7 @@ internal sealed class CommandProcessor : IDisposable
                 _holds.Remove(key);
                 if (hold == _down)
                 {
-                    EndHold("client déconnecté");
+                    EndHold(ConsoleText.Current.ClientGone);
                 }
             }
         }
@@ -269,7 +270,7 @@ internal sealed class CommandProcessor : IDisposable
         _stopped = true;
         lock (_keyboard)
         {
-            EndHold("arrêt du bridge");
+            EndHold(ConsoleText.Current.BridgeStopping);
         }
     }
 
@@ -362,16 +363,20 @@ internal sealed class CommandProcessor : IDisposable
             return "externalChange";
         }
 
-        if (state.Number is null || state.Min is null || state.Max is null || run.Target < state.Min || run.Target > state.Max
-            || run.Target != Math.Floor(run.Target))
+        if (state.Number is null || state.Min is null || state.Max is null
+            || run.Target < state.Min - TargetTolerance || run.Target > state.Max + TargetTolerance
+            || (!run.Def.FractionalTarget && run.Target != Math.Floor(run.Target)))
         {
             return "outOfRange";
         }
 
-        return Same(state.Number, run.Target) ? "atTarget" : null;
+        return Near(state.Number, run.Target) ? "atTarget" : null;
     }
 
     private static bool Same(double? a, double? b) => a is { } x && b is { } y && Math.Abs(x - y) <= Epsilon;
+
+    /// <summary>Égalité d'une valeur cible, avec la tolérance des fractions.</summary>
+    private static bool Near(double? a, double? b) => a is { } x && b is { } y && Math.Abs(x - y) <= TargetTolerance;
 
     // ------------------------------------------------------------ appuis brefs
 
@@ -400,7 +405,7 @@ internal sealed class CommandProcessor : IDisposable
             }
             catch (Exception exception)
             {
-                _log($"Erreur pendant la commande {item.Control.Id} : {exception.Message}");
+                _log(ConsoleText.Current.CommandError(item.Control.Id, exception.Message));
                 Reject(item.Request, item.Control, item.Reply, "sendFailed");
             }
             finally
@@ -453,11 +458,11 @@ internal sealed class CommandProcessor : IDisposable
             ControlState before;
             try
             {
-                tapped = TryTap(control, state => run.Target < state.Number ? Actions.Decrease : Actions.Increase, run, out before, out reason);
+                tapped = TryTap(control, state => run.Target < state.Number - TargetTolerance ? Actions.Decrease : Actions.Increase, run, out before, out reason);
             }
             catch (Exception exception) when (run.Steps > 0)
             {
-                _log($"Erreur pendant la commande {control.Id} : {exception.Message}");
+                _log(ConsoleText.Current.CommandError(control.Id, exception.Message));
                 reason = "sendFailed";
                 break;
             }
@@ -479,7 +484,7 @@ internal sealed class CommandProcessor : IDisposable
 
             var frame = _frame();
             var settled = Capabilities.StateOf(control, frame);
-            if (changed && run.Car == frame.Car?.Model && Same(after.Number, run.Target) && Same(settled.Number, run.Target))
+            if (changed && run.Car == frame.Car?.Model && Near(after.Number, run.Target) && Near(settled.Number, run.Target))
             {
                 Finish(request, reply, Outcome.Confirmed, null, first.Value, settled.Value);
                 return;
@@ -512,9 +517,10 @@ internal sealed class CommandProcessor : IDisposable
             }
 
             // Tous les pas d'un réglage ont la même taille : une autre taille vient du volant.
-            reason = run.StepSize is { } usual && !Same(usual, step) ? "externalChange"
-                : (after.Number > run.Target) == up ? "overshoot"
-                : run.Steps >= MaxSteps ? "stepLimit"
+            var overshoot = up ? after.Number > run.Target + TargetTolerance : after.Number < run.Target - TargetTolerance;
+            reason = run.StepSize is { } usual && !Near(usual, step) ? "externalChange"
+                : overshoot ? "overshoot"
+                : run.Steps >= control.MaxTargetSteps ? "stepLimit"
                 : null;
             if (reason is not null)
             {
@@ -542,7 +548,7 @@ internal sealed class CommandProcessor : IDisposable
                 : SendGuard() ?? (chord is null ? "noKey" : null);
             if (reason is null)
             {
-                EndHold("autre commande");
+                EndHold(ConsoleText.Current.OtherCommand);
                 Tap(control, request.Action, chord!);
             }
         }
@@ -591,7 +597,7 @@ internal sealed class CommandProcessor : IDisposable
                 return false;
             }
 
-            EndHold("autre commande");
+            EndHold(ConsoleText.Current.OtherCommand);
             Tap(control, action, chord!);
             return true;
         }
@@ -643,7 +649,7 @@ internal sealed class CommandProcessor : IDisposable
             reason = Guard(control, request.Action, frame, before, chord);
             if (reason is null)
             {
-                EndHold("autre commande");
+                EndHold(ConsoleText.Current.OtherCommand);
                 try
                 {
                     _controls.Down(control, request.Action, chord!);
@@ -652,7 +658,7 @@ internal sealed class CommandProcessor : IDisposable
                 }
                 catch (Exception exception)
                 {
-                    _log($"Touche {chord!.Label} refusée : {exception.Message}");
+                    _log(ConsoleText.Current.KeyRefused(chord!.Label, exception.Message));
                     reason = "sendFailed";
                 }
             }
@@ -724,12 +730,12 @@ internal sealed class CommandProcessor : IDisposable
             _controls.Up(hold.Control, Actions.Press, hold.Chord);
             if (why is not null)
             {
-                _log($"{hold.Control.Id} : touche relâchée ({why}).");
+                _log(ConsoleText.Current.KeyReleased(hold.Control.Id, why));
             }
         }
         catch (Exception exception)
         {
-            _log($"{hold.Control.Id} : la touche {hold.Chord.Label} n'a pas pu être relâchée : {exception.Message}");
+            _log(ConsoleText.Current.KeyNotReleased(hold.Control.Id, hold.Chord.Label, exception.Message));
         }
     }
 
@@ -743,16 +749,15 @@ internal sealed class CommandProcessor : IDisposable
 
     private void Finish(CommandRequest request, Action<CommandResult> reply, Outcome outcome, string? reason, object? previous, object? value)
     {
-        var detail = outcome switch
+        // Le champ « message » du protocole reste en français ; le journal suit la langue de Windows.
+        var message = $"{request.Control} : {Detail(outcome, reason, previous, value, ConsoleText.French)}";
+        var line = LogLine(request, outcome, reason, previous, value, ConsoleText.Current);
+        if (request.Control == "performanceMode" && _frame().PerformanceModeName is { Length: > 0 } mode)
         {
-            Outcome.Confirmed => Equals(previous, value) ? "le jeu a réagi" : $"{Show(previous)} -> {Show(value)}",
-            Outcome.NoEffect => reason is null ? "touche envoyée, aucun changement" : $"la valeur a bougé dans l'autre sens ({Show(previous)} -> {Show(value)})",
-            Outcome.Sent => "touche envoyée",
-            Outcome.Stopped => $"arrêté à {Show(value)}, {Explain(reason!)}",
-            _ => $"refusé, {Explain(reason!)}",
-        };
-        var message = $"{request.Control} : {detail}";
-        _log($"Commande {request.Control} {request.Action}{(request.Target is { } target ? $" {Show(target)}" : "")} : {detail}.");
+            line += $" [{mode}]"; // Nom affiché par le jeu après la commande : vérifie que nom et valeur vont ensemble.
+        }
+
+        _log(line);
         if (outcome is Outcome.Rejected or Outcome.NoEffect or Outcome.Stopped && reason is not ("notPressed" or "atTarget" or "stopRequested" or "superseded"))
         {
             LastProblem = new ProblemNote(request.Control, outcome, reason, DateTime.Now, value);
@@ -761,13 +766,16 @@ internal sealed class CommandProcessor : IDisposable
         reply(new CommandResult(request.Id, request.Control, request.Action, outcome, reason, previous, value, message));
     }
 
-    private static string Show(object? value) => value switch
-    {
-        null => "?",
-        bool b => b ? "oui" : "non",
-        IFormattable f => f.ToString(null, System.Globalization.CultureInfo.InvariantCulture),
-        _ => value.ToString()!,
-    };
+    /// <summary>Ligne du journal pour une réponse à « command », dans la langue de <paramref name="text"/>.</summary>
+    internal static string LogLine(CommandRequest request, Outcome outcome, string? reason, object? previous, object? value, ConsoleText text) =>
+        text.Command(request.Control, request.Action, request.Target is { } target ? text.Tray.Show(target) : null, Detail(outcome, reason, previous, value, text));
 
-    private static string Explain(string reason) => TrayText.French.Explain(reason);
+    private static string Detail(Outcome outcome, string? reason, object? previous, object? value, ConsoleText text) => outcome switch
+    {
+        Outcome.Confirmed => Equals(previous, value) ? text.GameReacted : $"{text.Tray.Show(previous)} -> {text.Tray.Show(value)}",
+        Outcome.NoEffect => reason is null ? text.KeySentNoChange : text.OtherWay(text.Tray.Show(previous), text.Tray.Show(value)),
+        Outcome.Sent => text.KeySent,
+        Outcome.Stopped => text.StoppedAt(text.Tray.Show(value), text.Tray.Explain(reason!)),
+        _ => text.Refused(text.Tray.Explain(reason!)),
+    };
 }

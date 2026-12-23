@@ -26,7 +26,7 @@ internal sealed record BridgeConfig
         var root = document.RootElement;
         if (root.ValueKind != JsonValueKind.Object)
         {
-            throw new FormatException("la configuration doit être un objet { … }");
+            throw new FormatException(ConsoleText.Current.RootNotObject);
         }
 
         var defaults = new BridgeConfig();
@@ -50,7 +50,7 @@ internal sealed record BridgeConfig
 
         if (section.ValueKind != JsonValueKind.Object)
         {
-            throw new FormatException("« keys » doit être un objet { … }");
+            throw new FormatException(ConsoleText.Current.KeysNotObject);
         }
 
         var slots = Catalog.All.SelectMany(c => c.Slots).ToHashSet();
@@ -58,14 +58,14 @@ internal sealed record BridgeConfig
         {
             if (!slots.Contains(entry.Name))
             {
-                warn($"contrôle inconnu dans « keys » : {entry.Name}");
+                warn(ConsoleText.Current.UnknownSlot(entry.Name));
                 continue;
             }
 
             keys.Remove(entry.Name); // Emplacement écrit deux fois : le dernier compte.
             if (entry.Value.ValueKind is not (JsonValueKind.String or JsonValueKind.Null))
             {
-                throw new FormatException($"la touche de « {entry.Name} » doit être un texte entre guillemets");
+                throw new FormatException(ConsoleText.Current.KeyNotText(entry.Name));
             }
 
             var text = entry.Value.GetString() ?? "";
@@ -76,19 +76,19 @@ internal sealed record BridgeConfig
 
             if (!KeyChord.TryParse(text, out var chord))
             {
-                warn($"touche inconnue pour {entry.Name} : « {text} » ; ce contrôle reste sans touche");
+                warn(ConsoleText.Current.UnknownKey(entry.Name, text));
                 continue;
             }
 
             if (chord.IsReserved)
             {
-                warn($"touche réservée pour {entry.Name} : {chord.Label} ; ce contrôle reste sans touche");
+                warn(ConsoleText.Current.ReservedKey(entry.Name, chord.Label));
                 continue;
             }
 
             foreach (var (other, _) in keys.Where(k => k.Value.SameKeysAs(chord)))
             {
-                warn($"{other} et {entry.Name} utilisent la même touche : {chord.Label}");
+                warn(ConsoleText.Current.SameKey(other, entry.Name, chord.Label));
             }
 
             keys[entry.Name] = chord;
@@ -106,13 +106,13 @@ internal sealed record BridgeConfig
 
         if (element.ValueKind != JsonValueKind.Number || !element.TryGetInt32(out var value))
         {
-            throw new FormatException($"« {name} » doit être un nombre entier");
+            throw new FormatException(ConsoleText.Current.NotInteger(name));
         }
 
         var clamped = Math.Clamp(value, min, max);
         if (clamped != value)
         {
-            warn($"{name} {value} hors de [{min}, {max}], remplacé par {clamped}");
+            warn(ConsoleText.Current.OutOfBounds(name, value, min, max, clamped));
         }
 
         return clamped;
@@ -123,26 +123,29 @@ internal sealed record BridgeConfig
         {
             JsonValueKind.True => true,
             JsonValueKind.False => false,
-            _ => throw new FormatException($"« {name} » doit être true ou false"),
+            _ => throw new FormatException(ConsoleText.Current.NotBoolean(name)),
         };
 
-    /// <summary>Fichier créé au premier lancement : chaque contrôle y a sa touche conseillée.</summary>
+    /// <summary>
+    /// Fichier créé au premier lancement : chaque contrôle y a sa touche conseillée. En anglais pour tout le monde,
+    /// quelle que soit la langue de Windows ; un fichier déjà présent n'est jamais réécrit.
+    /// </summary>
     public static string DefaultJson()
     {
         var text = new StringBuilder();
         text.Append("""
-            // Configuration du bridge AcEvoDeck. Enregistrez ce fichier : les touches sont relues aussitôt, sans redémarrer.
-            // Le bridge ne change rien dans ACE : il faut la même touche ici et dans le menu Contrôles du jeu (colonne clavier).
+            // AcEvoDeck bridge configuration. Save this file: the keys are read again at once, no restart needed.
+            // The bridge changes nothing in ACE: the same key must be set here and in the game's Controls menu (keyboard column).
             {
-              "port": 18766,               // à changer aussi dans le plugin ; demande un redémarrage du bridge
-              "commandsEnabled": true,     // false : lecture seule, aucune touche envoyée
-              "tapMs": 80,                 // durée d'un appui bref, en millisecondes
-              "detectSpectator": false,    // true : refuser les commandes quand la caméra suit une autre voiture (à vérifier en jeu ; redémarrage)
+              "port": 18766,               // change it in the plugin too; the bridge must be restarted
+              "commandsEnabled": true,     // false: read only, no key is sent
+              "tapMs": 80,                 // length of a short press, in milliseconds
+              "detectSpectator": false,    // true: refuse commands when the camera follows another car (to check in the game; restart)
 
-              // Touches conseillées : assignez les mêmes dans ACE, ou mettez ici celles que vous y avez déjà.
-              // "" = aucune touche : la commande est refusée.
-              // Exemples : "K", "F5", "Num+", "Home", "Ctrl+Shift+S" (Maj, Origine, Fin, Suppr... sont acceptés).
-              // "Code:KeyQ" ou "Scan:10" : touche désignée par sa position ; c'est ainsi que le plugin écrit les lettres captées.
+              // Recommended keys: assign the same ones in ACE, or put here the ones you already use there.
+              // "" = no key: the command is refused.
+              // Examples: "K", "F5", "Num+", "Home", "Ctrl+Shift+S" (French key names such as Maj, Origine, Fin, Suppr are accepted too).
+              // "Code:KeyQ" or "Scan:10": key given by its position; this is how the plugin writes the letters it captures.
               "keys": {
 
             """.ReplaceLineEndings("\n"));
@@ -152,7 +155,7 @@ internal sealed record BridgeConfig
         {
             var (control, slot, index) = slots[n];
             var entry = $"\"{slot}\": \"{control.DefaultKeys[index]}\"{(n < slots.Count - 1 ? "," : "")}";
-            text.Append($"    {entry,-42} // {control.Name}\n");
+            text.Append($"    {entry,-42} // {control.EnglishName}\n");
         }
 
         return text.Append("  }\n}\n").ToString();
@@ -180,7 +183,7 @@ internal sealed class ConfigFile
         {
             Directory.CreateDirectory(Path.GetDirectoryName(_path)!);
             File.WriteAllText(_path, BridgeConfig.DefaultJson());
-            log($"Configuration créée : {_path}");
+            log(ConsoleText.Current.ConfigCreated(_path));
         }
 
         Reload();
@@ -211,8 +214,8 @@ internal sealed class ConfigFile
 
             var text = File.ReadAllText(_path);
             _stamp = stamp;
-            _current = BridgeConfig.Parse(text, warning => _log($"Configuration : {warning}."));
-            _log($"Configuration lue : {_path} ({_current.Keys.Count} touches).");
+            _current = BridgeConfig.Parse(text, warning => _log(ConsoleText.Current.ConfigWarning(warning)));
+            _log(ConsoleText.Current.ConfigRead(_path, _current.Keys.Count));
         }
         catch (IOException)
         {
@@ -220,7 +223,7 @@ internal sealed class ConfigFile
         }
         catch (Exception exception) when (exception is JsonException or FormatException or UnauthorizedAccessException)
         {
-            _log($"Configuration illisible, l'ancienne reste active : {exception.Message}");
+            _log(ConsoleText.Current.ConfigUnreadable(exception.Message));
         }
     }
 
@@ -266,7 +269,7 @@ internal sealed class ConfigFile
             }
             catch (Exception exception) when (exception is JsonException or FormatException or IOException or UnauthorizedAccessException)
             {
-                _log($"Touche non enregistrée : {exception.Message}");
+                _log(ConsoleText.Current.KeyNotSaved(exception.Message));
                 return exception is JsonException or FormatException ? "configInvalid" : "saveFailed";
             }
         }

@@ -71,7 +71,7 @@ internal sealed class Tray : IDisposable
         }
         catch (Exception exception)
         {
-            _commands.Log($"Icône indisponible, le bridge continue sans elle : {exception.Message}");
+            _commands.Log(ConsoleText.Current.IconUnavailable(exception.Message));
         }
         finally
         {
@@ -166,7 +166,7 @@ internal sealed class TrayView : IDisposable
         var enabled = !_commands.AutoStart.Enabled;
         _commands.AutoStart.Enabled = enabled;
         _autoStart.Checked = enabled;
-        _commands.Log(enabled ? "Lancement avec Windows : activé par le joueur." : "Lancement avec Windows : désactivé par le joueur.");
+        _commands.Log(ConsoleText.Current.AutoStartChanged(enabled));
     });
 
     private void Try(Action action)
@@ -177,7 +177,7 @@ internal sealed class TrayView : IDisposable
         }
         catch (Exception exception)
         {
-            _commands.Log($"Icône : {exception.Message}");
+            _commands.Log(ConsoleText.Current.IconError(exception.Message));
         }
     }
 

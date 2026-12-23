@@ -150,6 +150,7 @@ internal static unsafe class FrameMapper
         ("direction_light_right", i => i.direction_light_right),
         ("flashing_lights", i => i.flashing_lights),
         ("warning_lights", i => i.warning_lights),
+        ("are_headlights_visible", i => i.are_headlights_visible),
     ];
 
     private static double Round(double value) => Number(value, 4);

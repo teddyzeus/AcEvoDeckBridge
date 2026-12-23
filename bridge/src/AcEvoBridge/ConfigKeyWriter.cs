@@ -46,7 +46,7 @@ internal static class ConfigKeyWriter
         var reader = new Utf8JsonReader(json, new JsonReaderOptions { CommentHandling = JsonCommentHandling.Skip, AllowTrailingCommas = true });
         if (!reader.Read() || reader.TokenType != JsonTokenType.StartObject)
         {
-            throw new FormatException("la configuration doit être un objet { … }");
+            throw new FormatException(ConsoleText.Current.RootNotObject);
         }
 
         var places = new Places((int)reader.BytesConsumed, true, null, true, []);
@@ -63,7 +63,7 @@ internal static class ConfigKeyWriter
 
             if (reader.TokenType != JsonTokenType.StartObject)
             {
-                throw new FormatException("« keys » doit être un objet { … }");
+                throw new FormatException(ConsoleText.Current.KeysNotObject);
             }
 
             // Section écrite deux fois : la dernière compte, comme à la lecture.

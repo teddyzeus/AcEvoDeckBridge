@@ -68,10 +68,9 @@ namespace AcEvoBridge.Server
             switch (exception.SocketErrorCode)
             {
                 case SocketError.AccessDenied:
-                    return " Le port est probablement réservé par Windows (voir « netsh interface ipv4 show excludedportrange protocol=tcp »)"
-                           + " : choisissez un autre port dans la configuration du bridge et dans le plugin.";
+                    return ConsoleText.Current.PortReserved;
                 case SocketError.AddressAlreadyInUse:
-                    return " Le port est déjà utilisé (un autre bridge AcEvoDeck ouvert ?) : fermez-le, ou choisissez un autre port dans la configuration.";
+                    return ConsoleText.Current.PortInUse;
                 default:
                     return string.Empty;
             }
@@ -91,7 +90,7 @@ namespace AcEvoBridge.Server
             }
             catch (SocketException exception)
             {
-                LogError($"Impossible d'ouvrir le port {_requestedPort} : {exception.Message}{DescribeBindFailure(exception)}");
+                LogError(ConsoleText.Current.PortFailed(_requestedPort, exception.Message + DescribeBindFailure(exception)));
                 return false;
             }
 
@@ -99,7 +98,7 @@ namespace AcEvoBridge.Server
             var acceptListener = _listener;
             var acceptToken = _cts.Token;
             Task.Run(() => AcceptLoopAsync(acceptListener, acceptToken));
-            LogInfo($"Serveur WebSocket à l'écoute sur ws://127.0.0.1:{Port}/");
+            LogInfo(ConsoleText.Current.Listening(Port));
             return true;
         }
 
@@ -124,7 +123,7 @@ namespace AcEvoBridge.Server
             foreach (var client in _clients.Values)
                 client.Terminate();
 
-            LogInfo("Serveur WebSocket arrêté.");
+            LogInfo(ConsoleText.Current.ServerStopped);
         }
 
         public void Broadcast(string text)
@@ -151,13 +150,13 @@ namespace AcEvoBridge.Server
             // un message d'accueil qui sera garanti d'arriver avant toute diffusion.
             Raise(() => ClientConnected?.Invoke(connection));
             _clients[connection.Id] = connection;
-            LogInfo($"Client #{connection.Id} connecté ({connection.RemoteEndPoint}), {_clients.Count} client(s).");
+            LogInfo(ConsoleText.Current.ClientConnected(connection.Id, connection.RemoteEndPoint, _clients.Count));
         }
 
         internal void OnClientDisconnected(WsConnection connection)
         {
             _clients.TryRemove(connection.Id, out _);
-            LogInfo($"Client #{connection.Id} déconnecté, {_clients.Count} client(s).");
+            LogInfo(ConsoleText.Current.ClientDisconnected(connection.Id, _clients.Count));
             Raise(() => ClientDisconnected?.Invoke(connection));
         }
 
@@ -175,7 +174,7 @@ namespace AcEvoBridge.Server
             catch (Exception exception)
             {
                 // Un abonné défaillant ne doit jamais couper la connexion ni le serveur.
-                LogError($"Erreur dans un gestionnaire d'événement : {exception}");
+                LogError(ConsoleText.Current.HandlerError(exception.ToString()));
             }
         }
 
@@ -207,7 +206,7 @@ namespace AcEvoBridge.Server
 
         private void RefuseOverCapacity(TcpClient tcp)
         {
-            LogError($"Connexion refusée : {_maxClients} clients déjà connectés.");
+            LogError(ConsoleText.Current.TooManyClients(_maxClients));
 
             // Hors de la boucle d'acceptation, pour ne pas la bloquer.
             Task.Run(async () =>

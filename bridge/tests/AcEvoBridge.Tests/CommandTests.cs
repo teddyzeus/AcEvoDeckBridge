@@ -13,6 +13,7 @@ public sealed partial class CommandTests : IDisposable
     private readonly RecordingControls _controls;
     private readonly CommandProcessor _processor;
     private readonly HashSet<string> _withoutKey = [];
+    private readonly ConcurrentQueue<string> _log = new();
     private readonly AssignMode _assign;
     private long _clock;
     private bool _enabled = true;
@@ -23,7 +24,7 @@ public sealed partial class CommandTests : IDisposable
         _controls = new RecordingControls(_game);
         _assign = new AssignMode(_ => { }, () => _clock);
         _processor = new CommandProcessor(
-            _game.Read, _controls, (c, a) => _withoutKey.Contains(c.SlotOf(a)) ? null : Key, () => _enabled, () => 20, _ => { },
+            _game.Read, _controls, (c, a) => _withoutKey.Contains(c.SlotOf(a)) ? null : Key, () => _enabled, () => 20, _log.Enqueue,
             new CommandTimings { ConfirmMs = 150, LightsProbeMs = 80, StaleMs = 400 }, _assign);
     }
 
@@ -41,11 +42,26 @@ public sealed partial class CommandTests : IDisposable
         Assert.Equal(1, _controls.Downs);
     }
 
+    [Fact]
+    public void En_demo_le_nom_du_mode_de_performance_suit_la_valeur()
+    {
+        _game.SelectCar("sf25");
+        Assert.Equal("PUSH", _game.Read().PerformanceModeName); // 0 : le mode le plus offensif, comme dans le jeu.
+        var result = Send("performanceMode", "increase");
+        Assert.Equal((Outcome.Confirmed, 0.0, 1.0), (result.Outcome, result.Previous, result.Value));
+        Assert.Equal(DemoSource.Sf25ModeNames[1], _game.Read().PerformanceModeName);
+        Assert.EndsWith($"[{DemoSource.Sf25ModeNames[1]}]", _log.Last()); // Le journal note le nom avec la valeur.
+        Send("performanceMode", "decrease");
+        Assert.Equal("PUSH", _game.Read().PerformanceModeName);
+        _game.SelectCar("gt3cup");
+        Assert.Null(_game.Read().PerformanceModeName);
+    }
+
     [Theory]
     [InlineData("964", "abs", "increase", "fixed")]
     [InlineData("964", "tc", "increase", "absent")]
     [InlineData("sf25", "lights", "next", "absent")]
-    [InlineData("gt3cup", "ersOvertake", "toggle", "absent")]
+    [InlineData("gt3cup", "ersOvertake", "press", "absent")]
     [InlineData("gt3cup", "starter", "press", "engineRunning")]
     [InlineData("964", "starter", "press", "ignitionOff")]
     [InlineData("gt3cup", "klaxon", "pulse", "unknownControl")]
@@ -86,11 +102,21 @@ public sealed partial class CommandTests : IDisposable
     [Theory]
     [InlineData("964", "ignition")]
     [InlineData("sf25", "pitLimiter")]
-    [InlineData("sf25", "ersOvertake")]
-    public void Contact_limiteur_et_depassement_ne_sont_pas_filtres(string car, string control)
+    public void Contact_et_limiteur_ne_sont_pas_filtres(string car, string control)
     {
         _game.SelectCar(car);
         Assert.Equal(Outcome.Confirmed, Send(control, "toggle").Outcome);
+    }
+
+    /// <summary>Le jeu annonce le dépassement « non modifiable » à tort, et ne le garde que tant que la touche est tenue.</summary>
+    [Fact]
+    public void Le_depassement_ERS_dure_autant_que_l_appui()
+    {
+        _game.SelectCar("sf25");
+        Send("ersOvertake", "press");
+        Assert.Equal(1, _game.Read().Readings["is_ers_overtake_mode_on"].Value);
+        Send("ersOvertake", "release");
+        Assert.Equal(0, _game.Read().Readings["is_ers_overtake_mode_on"].Value);
     }
 
     [Fact]
@@ -146,6 +172,19 @@ public sealed partial class CommandTests : IDisposable
 
     [Fact]
     public void Une_camera_est_envoyee_sans_etre_confirmee() => Assert.Equal((Outcome.Sent, null), Short(Send("cameraTrack", "pulse")));
+
+    /// <summary>Relevés du 2026-12-20 : 0 à 1 sur la Honda NSX-R 92R, 0 à 0 sur l'Abarth 695 et la SF25.</summary>
+    [Theory]
+    [InlineData(0, 1, "Adjustable", false)]
+    [InlineData(1, 1, "Adjustable", true)]
+    [InlineData(0, 0, "Absent", null)]
+    public void Les_phares_retractables_suivent_leur_position(double value, double max, string availability, bool? raised)
+    {
+        var frame = _game.Read();
+        frame = frame with { Readings = new Dictionary<string, Reading>(frame.Readings) { ["are_headlights_visible"] = new(value, 0, max) } };
+        var state = Capabilities.StateOf(Catalog.Find("retractableLights")!, frame);
+        Assert.Equal((availability, (object?)raised), (state.Availability.ToString(), state.Value));
+    }
 
     // ------------------------------------------------------------ feux
 

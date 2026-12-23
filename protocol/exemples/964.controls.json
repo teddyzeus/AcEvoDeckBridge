@@ -223,14 +223,15 @@
     },
     {
       "id": "ersOvertake",
-      "family": "toggle",
+      "family": "hold",
       "availability": "absent",
       "value": null,
       "min": null,
       "max": null,
       "text": null,
       "keys": {
-        "toggle": null
+        "press": null,
+        "release": null
       }
     },
     {
@@ -320,6 +321,19 @@
       }
     },
     {
+      "id": "horn",
+      "family": "hold",
+      "availability": "unknown",
+      "value": null,
+      "min": null,
+      "max": null,
+      "text": null,
+      "keys": {
+        "press": null,
+        "release": null
+      }
+    },
+    {
       "id": "lookLeft",
       "family": "hold",
       "availability": "unknown",
@@ -360,14 +374,14 @@
     },
     {
       "id": "retractableLights",
-      "family": "pulse",
-      "availability": "unknown",
+      "family": "toggle",
+      "availability": "absent",
       "value": null,
       "min": null,
       "max": null,
       "text": null,
       "keys": {
-        "pulse": null
+        "toggle": null
       }
     },
     {

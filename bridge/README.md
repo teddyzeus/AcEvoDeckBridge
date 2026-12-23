@@ -3,7 +3,7 @@
 Programme Windows qui relie Assetto Corsa EVO au plugin Stream Deck : il lit la mémoire partagée officielle du jeu, en lecture seule, et envoie au jeu les touches clavier demandées par le plugin. Il ne modifie ni le jeu ni ses réglages.
 
 - Protocole : [`../protocol/PROTOCOLE.md`](../protocol/PROTOCOLE.md).
-- État : version 0.2.2, testée **sans le jeu**. Seules la lecture et TC + ont été vérifiées en jeu (ACE 0.10.1), avec un programme d'essai.
+- État : version 0.2.4. Essayé en jeu du 2026-12-15 au 2026-12-23 sur plus de quinze voitures : lecture, commandes et valeurs cibles. Seulement en démo : TC Cut et ESC. Le replay n'est pas reconnaissable : il passe pour le menu ou pour la pause, et rien n'est envoyé.
 - Les commandes ci-dessous se lancent depuis la racine du dépôt.
 - Les commandes `dotnet` demandent le SDK .NET 8 ; l'exécutable autonome ne demande rien. Un seul bridge à la fois. Rien n'est lancé au démarrage de Windows, sauf si on coche la case prévue.
 
@@ -50,7 +50,7 @@ Aucune fenêtre ne s'ouvre : le bridge est une **icône près de l'horloge** (pa
 | verte | prêt |
 | violette | assistant d'assignation actif |
 
-Un clic droit donne la version, l'état, le dernier refus, la configuration, le journal, la case **Lancer avec Windows** (décochée au départ) et **Quitter**. L'icône parle français si Windows est en français, anglais sinon ; le journal reste en français.
+Un clic droit donne la version, l'état, le dernier refus, la configuration, le journal, la case **Lancer avec Windows** (décochée au départ) et **Quitter**. L'icône, `--help`, les erreurs d'options, la fenêtre de la console et le journal sont en français si Windows est en français, en anglais sinon (`TrayText`, `ConsoleText`). Le texte `message` des réponses du protocole reste en français.
 
 1. Lancer ACE **sans** droits d'administrateur, sinon Windows bloque les touches.
 2. Prendre une voiture en piste, **hors ligne**.
@@ -74,7 +74,7 @@ Pour enregistrer dans ACE une combinaison difficile à taper, ou F13 à F24 qui 
 2. Dans ACE, menu Contrôles, sélectionner une case de la colonne clavier.
 3. Appuyer sur la touche du Stream Deck : le bridge envoie la combinaison **une fois**, ACE l'enregistre.
 
-L'assistant s'arrête seul après 5 minutes, si le plugin se déconnecte, ou sur demande. En dehors de lui, rien n'est envoyé dans les menus. **Pas encore essayé avec le jeu.**
+L'assistant s'arrête seul après 5 minutes, si le plugin se déconnecte, ou sur demande. En dehors de lui, rien n'est envoyé dans les menus.
 
 ## Changer une touche
 
@@ -84,7 +84,7 @@ Le plus simple : dans Stream Deck, sélectionner la touche, « Modifier », puis
 notepad $HOME\AcEvoDeck\bridge.json
 ```
 
-Le fichier est créé au premier lancement, avec une touche conseillée pour chaque contrôle. Un fichier déjà présent n'est jamais remplacé. Mettre la même touche que dans le menu Contrôles d'ACE, colonne clavier, puis enregistrer : le bridge la relit aussitôt et le note au journal.
+Le fichier est créé au premier lancement, avec une touche conseillée pour chaque contrôle (depuis 0.2.3, des combinaisons `Ctrl+Shift` partout sauf les caméras, F1 à F6). Un fichier déjà présent n'est jamais remplacé : il garde ses touches, même les lettres seules d'avant 0.2.3. Mettre la même touche que dans le menu Contrôles d'ACE, colonne clavier, puis enregistrer : le bridge la relit aussitôt et le note au journal.
 
 Exemples : `"K"`, `"F5"`, `"Num+"`, `"Home"`, `"Ctrl+Shift+S"`. Les noms français `Maj`, `Origine`, `Fin`, `Suppr`, `Inser` sont acceptés. `""` = aucune touche. `"Code:KeyQ"` désigne une touche par sa position : c'est ainsi que le plugin écrit les lettres captées.
 
@@ -127,7 +127,7 @@ Sans jeu, et sans aucune touche envoyée.
 | Dossier | Rôle |
 |---|---|
 | `Telemetry/` | mémoire partagée, traduction en image neutre, jeu factice |
-| `Controls/` | catalogue des 48 contrôles, disponibilité par voiture, touches, commandes, assistant d'assignation |
+| `Controls/` | catalogue des 49 contrôles, disponibilité par voiture, touches, commandes, assistant d'assignation |
 | `Protocol/` | messages JSON |
 | `Server/` | serveur WebSocket, repris d'[`orbitdeck-bridge`](https://github.com/teddyzeus/orbitdeck-bridge) |
 

@@ -84,9 +84,7 @@ internal sealed class SharedMemorySource(bool detectSpectator, Action<string> lo
         if (differs != _idsDiffered)
         {
             _idsDiffered = differs;
-            log(differs
-                ? $"La voiture suivie par la caméra n'est pas celle du joueur{(detectSpectator ? "" : " (detectSpectator est à false : ignoré)")}."
-                : "La voiture suivie par la caméra est celle du joueur.");
+            log(differs ? ConsoleText.Current.CameraOnOtherCar(ignored: !detectSpectator) : ConsoleText.Current.CameraOnPlayer);
         }
 
         return FrameMapper.MapStatus(g.status) switch

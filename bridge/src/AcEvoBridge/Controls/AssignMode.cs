@@ -31,7 +31,7 @@ internal sealed class AssignMode(Action<string> log, Func<long>? clock = null)
                     return (int)((left + 999) / 1000);
                 }
 
-                End("5 minutes écoulées");
+                End(ConsoleText.Current.AssignTimeUp);
                 return null;
             }
         }
@@ -45,7 +45,7 @@ internal sealed class AssignMode(Action<string> log, Func<long>? clock = null)
         {
             _owner = client;
             _end = _clock() + DurationMs;
-            log("Assistant d'assignation actif pour 5 minutes : les touches partent aussi dans les menus du jeu.");
+            log(ConsoleText.Current.AssignStarted);
         }
     }
 
@@ -66,7 +66,7 @@ internal sealed class AssignMode(Action<string> log, Func<long>? clock = null)
         {
             if (_owner == client)
             {
-                End("client déconnecté");
+                End(ConsoleText.Current.ClientGone);
             }
         }
     }
@@ -74,6 +74,6 @@ internal sealed class AssignMode(Action<string> log, Func<long>? clock = null)
     private void End(string why)
     {
         _owner = null;
-        log($"Assistant d'assignation arrêté ({why}).");
+        log(ConsoleText.Current.AssignStopped(why));
     }
 }

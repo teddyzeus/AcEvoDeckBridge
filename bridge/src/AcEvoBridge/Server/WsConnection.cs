@@ -50,7 +50,7 @@ namespace AcEvoBridge.Server
             if (_outbound.Count >= MaxQueuedFrames)
             {
                 // Client trop lent : on le déconnecte plutôt que de saturer la mémoire.
-                _server.LogError($"Client #{Id} trop lent, déconnecté.");
+                _server.LogError(ConsoleText.Current.ClientTooSlow(Id));
                 Terminate();
                 return;
             }
@@ -220,7 +220,7 @@ namespace AcEvoBridge.Server
                         var write = _stream.WriteAsync(item.Data, 0, item.Data.Length, _cts.Token);
                         if (await Task.WhenAny(write, Task.Delay(WriteTimeoutMs)).ConfigureAwait(false) != write)
                         {
-                            _server.LogError($"Client #{Id} : délai d'écriture dépassé, déconnecté.");
+                            _server.LogError(ConsoleText.Current.WriteTimeout(Id));
                             Terminate();
                             return;
                         }

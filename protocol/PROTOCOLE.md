@@ -224,9 +224,9 @@ Réponse :
 { "type": "command", "id": "c18", "control": "tc", "action": "set", "target": 4 }
 ```
 
-Amène un réglage à une valeur, **hors ligne seulement**. Pour la famille `setting`, sauf `brakeBias` et `ersRecharge` (`unsupportedAction`). `target` : nombre entier, obligatoire.
+Amène un réglage à une valeur, **hors ligne seulement**. Pour la famille `setting`, sauf `ersRecharge` (`unsupportedAction`). `target` : obligatoire ; nombre entier, sauf pour `brakeBias` **[depuis 0.2.3]** : fraction du champ du jeu, comme dans `controls` (0,552 = 55,2 % à l'avant, pas de 0,002). Pour `brakeBias`, égalité et bornes se comparent à 1e-4 près ; une cible entre deux crans s'arrête en `overshoot`. Un bridge 0.2.2 ou plus ancien répond `unsupportedAction` à une cible de `brakeBias`.
 
-Le bridge envoie un pas, attend sa relecture, puis le suivant ; 15 pas au plus. Tous les refus sont revérifiés avant **chaque** pas. Une seule réponse, `result`, à la fin : jusqu'à 20 secondes au pire ; les `controls` montrent la valeur pendant ce temps.
+Le bridge envoie un pas, attend sa relecture, puis le suivant ; 15 pas au plus, 50 pour `brakeBias`. Tous les refus sont revérifiés avant **chaque** pas. Une seule réponse, `result`, à la fin : jusqu'à 20 secondes au pire, 55 pour `brakeBias` (chaque relecture juste sous sa limite d'une seconde) ; les `controls` montrent la valeur pendant ce temps.
 
 | `outcome` | `reason` | Sens |
 |---|---|---|
@@ -238,13 +238,13 @@ Le bridge envoie un pas, attend sa relecture, puis le suivant ; 15 pas au plus. 
 | `reason` propre à `set` | Avec | Sens |
 |---|---|---|
 | `offlineOnly` | `rejected`, `stopped` | en ligne, ou on ne sait pas |
-| `outOfRange` | `rejected` | cible hors des bornes de la voiture, non entière, ou bornes inconnues |
+| `outOfRange` | `rejected` | cible hors des bornes de la voiture, non entière (sauf `brakeBias`), ou bornes inconnues |
 | `atTarget` | `rejected` | déjà à la cible : rien à faire |
 | `superseded` | `rejected`, `stopped` | une autre commande est arrivée ; elle est exécutée ensuite |
 | `stopRequested` | `rejected` | même contrôle et même cible qu'un `set` en cours : ce second appui l'arrête, sans en relancer un |
 | `externalChange` | `stopped` | la valeur a changé sans nous (volant) |
 | `overshoot` | `stopped` | un pas a dépassé la cible |
-| `stepLimit` | `stopped` | 15 pas faits ; un nouvel appui continue |
+| `stepLimit` | `stopped` | 15 pas faits (50 pour `brakeBias`) ; un nouvel appui continue |
 | `carChanged` | `stopped` | la voiture a changé |
 | `clientGone` | — | client parti : arrêt, visible seulement au journal |
 
@@ -328,7 +328,7 @@ Les réponses peuvent arriver dans un autre ordre que les commandes : se fier à
 | `ignition` | toggle | Allumage | contact mis |
 | `pitLimiter` | toggle | Limiteur de stand | actif |
 | `ersHeat` | toggle | Charge thermique ERS | active |
-| `ersOvertake` | toggle | Dépassement ERS | actif |
+| `ersOvertake` | hold | Dépassement ERS | actif (tant que la touche est tenue) |
 | `drs` | toggle | DRS | ouvert |
 | `rainLights` | toggle | Lumières de pluie | allumées |
 | `indicatorLeft` | toggle | Indicateur de direction gauche | allumé |
@@ -336,10 +336,11 @@ Les réponses peuvent arriver dans un autre ordre que les commandes : se fier à
 | `hazards` | toggle | Feux de détresse | allumés |
 | `starter` | hold | Démarreur | moteur tournant |
 | `flash` | hold | Appels de phares | allumés |
+| `horn` | hold | Klaxon | — |
 | `lookLeft` | hold | Regarder à gauche | — |
 | `lookRight` | hold | Regarder à droite | — |
 | `lookBack` | hold | Regarder derrière | — |
-| `retractableLights` | pulse | Phares rétractables | — |
+| `retractableLights` | toggle | Phares rétractables | sortis |
 | `cameraDriving` | pulse | Pilotable (vue de conduite) | — |
 | `cameraOnboard` | pulse | À bord | — |
 | `cameraOnboardFree` | pulse | Vue libre à bord | — |

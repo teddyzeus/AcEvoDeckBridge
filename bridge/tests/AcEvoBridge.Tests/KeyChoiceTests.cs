@@ -102,11 +102,11 @@ public sealed class KeyChoiceTests : IDisposable
 
         Assert.Null(config.SetKey("pitLimiter", "Ctrl+Shift+Code:KeyS"));
         Assert.Equal(95, config.Current.TapMs);
-        Assert.Equal(48, config.Current.Keys.Count);
+        Assert.Equal(49, config.Current.Keys.Count);
         Assert.Contains("Ctrl+Shift+Code:KeyS", File.ReadAllText(FilePath));
 
         Assert.Null(config.SetKey("pitLimiter", ""));
-        Assert.Equal(47, config.Current.Keys.Count);
+        Assert.Equal(48, config.Current.Keys.Count);
 
         Assert.Null(config.SetKey("pitLimiter", "Ctrl+Shift+S")); // La touche de départ.
         Assert.Equal(before, File.ReadAllBytes(FilePath)); // Octet pour octet.

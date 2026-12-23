@@ -13,7 +13,7 @@ internal sealed record ProblemNote(string Control, Outcome Outcome, string? Reas
 
 /// <summary>
 /// Textes de l'icône et du message de port occupé : français si Windows est en français, anglais sinon.
-/// Le journal, la console et l'aide restent en français.
+/// Le journal, la console et l'aide suivent la même règle : voir <see cref="ConsoleText"/>.
 /// </summary>
 internal sealed record TrayText(
     string Code, string Demo, string DemoPrefix, string Connected, string NotConnected, string NoProblem, string LastProblem,
@@ -106,7 +106,7 @@ internal sealed record TrayText(
         "stopRequested" => "second appui : valeur cible arrêtée",
         "externalChange" => "valeur changée au volant",
         "overshoot" => "cible dépassée",
-        "stepLimit" => $"{CommandProcessor.MaxSteps} pas faits",
+        "stepLimit" => "nombre de pas maximal atteint",
         "carChanged" => "voiture changée",
         "clientGone" => "client déconnecté",
         "oppositeDirection" => "la valeur a bougé dans l'autre sens",
@@ -136,7 +136,7 @@ internal sealed record TrayText(
         "stopRequested" => "second press: target value stopped",
         "externalChange" => "value changed on the wheel",
         "overshoot" => "target overshot",
-        "stepLimit" => $"{CommandProcessor.MaxSteps} steps done",
+        "stepLimit" => "step limit reached",
         "carChanged" => "car changed",
         "clientGone" => "client disconnected",
         "oppositeDirection" => "the value moved the other way",

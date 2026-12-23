@@ -1,8 +1,36 @@
 # Changelog
 
-## 0.2.2 (not released yet)
+## 0.2.4
 
-First public version.
+First public version: a free Windows program that connects Assetto Corsa EVO to the AcEvoDeck Stream Deck plugin.
+
+- Reads the game's shared memory, read-only: driving data, car settings and what each car allows.
+- Presses the keyboard keys you assigned in the game, only while you drive with the game in front, and checks the effect in the game data when there is one.
+- An icon near the clock, optional start with Windows, a demo without the game (`--demo`).
+- Not signed: Windows SmartScreen may show a warning, and Smart App Control blocks it. The README explains what to do and how to check the download.
+- Not tested online yet. TC Cut and ESC have only been tried in the demo.
+
+Changes since 0.2.3, which was never released:
+
+- The help (`--help`), the option errors, the console window and the log are in English, or in French when Windows is in French, like the icon. The `message` text of the protocol replies stays in French (protocol v1 unchanged).
+- The program has its own icon, a steering wheel, in Explorer and in the Task Manager.
+- Retractable headlights: the bridge reads whether they are raised, and whether the car has them. The command is now a `toggle`, checked after each press.
+- ERS overtake is now a held key (`press` / `release`, 30 s at most): the game only keeps it on while its key is down.
+- New command: horn, Ctrl+Shift+F12 by default. A configuration file that already exists has no key for it: add `"horn": "Ctrl+Shift+F12"`, or set it from the Stream Deck key.
+- The configuration file created on first start is in English for everyone, comments and control names included, whatever the language of Windows. A file that already exists is never rewritten: it keeps its French comments, and the plugin can still change its keys.
+- Performance mode: in the demo, the mode name now follows its value, as in the game (the SF25 shows PUSH only at 0; the other names are made up for the demo). The log adds the name the game shows after each performance mode command, for example `0 -> 1. [SPORT]`.
+
+## 0.2.3 (not released)
+
+Prepared, never released. Changes since 0.2.2, after the first tests on track:
+
+- Suggested keys: no single letters any more. Ignition Ctrl+Shift+I, starter Ctrl+Shift+J, hazard lights Ctrl+Shift+E, rain light Ctrl+Shift+Z, lights + Ctrl+Shift+A. An existing configuration keeps its keys.
+- Brake bias target value: the target is the game's fraction (0.552 for 55.2 % front), compared within 0.0001, up to 50 presses (10 %). The demo uses the game's 0.2 % step.
+- Status in the guides: what has been tested in the game on December 15, 2026; replays look like the menu or the pause, and nothing is sent.
+
+## 0.2.2 (not released)
+
+Prepared, never released.
 
 - Download package: `AcEvoBridge-0.2.2-win-x64.zip` (executable, guides, license, changelog) with `SHA256SUMS.txt`.
 - The icon near the clock is in English, or in French when Windows is in French. The log stays in French.

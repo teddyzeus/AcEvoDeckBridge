@@ -2,16 +2,24 @@ using AcEvoBridge.Controls;
 
 namespace AcEvoBridge.Telemetry;
 
-/// <summary>Une voiture factice. Réglages et instruments : relevés réels du 2026-12-13, ACE 0.10.1.</summary>
+/// <summary>Une voiture factice. Réglages et instruments : relevés réels du 2026-12-13, ACE 0.10.1.
+/// <see cref="ModeNames"/> : nom de chaque mode de performance, rangé par valeur comme dans le jeu (0 = le plus offensif).</summary>
 internal sealed record DemoCar(
     string Id, string Model, int Gears, bool HasErs, int MaxRpm, double TopSpeedMps, double Fuel, double Tank, bool EngineRunning,
-    string? ModeName, Dictionary<string, Reading> Readings);
+    string[]? ModeNames, Dictionary<string, Reading> Readings);
 
 /// <summary>Jeu factice : trois voitures qui roulent et réagissent aux commandes. N'envoie jamais de touche.</summary>
 internal sealed class DemoSource : ITelemetrySource, IGameControls
 {
     private const double LapSeconds = 62;
     private const double LitersPerLap = 2.6;
+
+    /// <summary>
+    /// Modes de la SF25 en démo. Relevé réel : « PUSH » à 0, la valeur la plus offensive (le jeu range ses modes du plus
+    /// offensif au plus doux : SPORT+ 0, SPORT 1, NORMAL 2 sur une voiture de route, suivi du 2026-12-19). Les noms 1 à 5
+    /// sont inventés pour la démo, dans le même sens.
+    /// </summary>
+    internal static readonly string[] Sf25ModeNames = ["PUSH", "RACE", "BALANCE", "CHARGE", "SAVE", "SAFETY"];
 
     private static readonly DemoCar[] Cars =
     [
@@ -27,7 +35,7 @@ internal sealed class DemoSource : ITelemetrySource, IGameControls
             ["main_light_stage"] = new(0, 0, 2), ["wiper_level"] = new(0, 0, 4), ["rain_lights"] = new(0, 0, 1),
             ["direction_light_left"] = new(0, 0, 1), ["direction_light_right"] = new(0, 0, 1), ["flashing_lights"] = new(0, 0, 1), ["warning_lights"] = new(0, 0, 1),
         }),
-        new("sf25", "Ferrari SF25", 8, true, 13000, 92, 60, 110, true, "PUSH", new()
+        new("sf25", "Ferrari SF25", 8, true, 13000, 92, 60, 110, true, Sf25ModeNames, new()
         {
             ["ebb_level"] = new(2, 0, 4, true), ["brake_bias"] = new(0.55, 0.5, 0.7, true), ["engine_map_level"] = new(0, 0, 11, true),
             ["ers_deployment_map"] = new(0, 0, 5, true), ["ers_recharge_map"] = new(0.01, 0, 1, true), ["is_ers_heat_charging_on"] = new(1, 0, 1, true),
@@ -37,7 +45,7 @@ internal sealed class DemoSource : ITelemetrySource, IGameControls
     ];
 
     /// <summary>Pas d'un appui ; 1 pour les autres.</summary>
-    private static readonly Dictionary<string, double> Steps = new() { ["brake_bias"] = 0.005, ["ers_recharge_map"] = 0.05 };
+    private static readonly Dictionary<string, double> Steps = new() { ["brake_bias"] = 0.002, ["ers_recharge_map"] = 0.05 };
 
     private readonly object _sync = new();
     private readonly Func<long> _clock;
@@ -61,7 +69,7 @@ internal sealed class DemoSource : ITelemetrySource, IGameControls
         _last = _clock();
         if (!SelectCar(car))
         {
-            throw new ArgumentException($"Voiture de démo inconnue : {car} (gt3cup, 964 ou sf25).");
+            throw new ArgumentException(ConsoleText.Current.UnknownDemoCar(car));
         }
     }
 
@@ -132,8 +140,8 @@ internal sealed class DemoSource : ITelemetrySource, IGameControls
                     _starter = true;
                     Set("is_engine_running", IsOn("is_engine_running") || IsOn("is_ignition_on"));
                     break;
-                case "flash":
-                    Set("flashing_lights", true);
+                case "flash" or "ersOvertake":
+                    Set(control.Field!, true);
                     break;
                 case "indicatorLeft" or "indicatorRight":
                     var on = !IsOn(control.Field!);
@@ -176,9 +184,9 @@ internal sealed class DemoSource : ITelemetrySource, IGameControls
             {
                 _starter = false;
             }
-            else if (control.Id == "flash")
+            else if (control.Id is "flash" or "ersOvertake")
             {
-                Set("flashing_lights", false);
+                Set(control.Field!, false);
             }
         }
     }
@@ -233,9 +241,21 @@ internal sealed class DemoSource : ITelemetrySource, IGameControls
                 Car = new CarInfo(_car.Model, _car.Gears, _car.HasErs),
                 Telemetry = Telemetry(),
                 Readings = Readings(),
-                PerformanceModeName = _car.ModeName,
+                PerformanceModeName = ModeName(),
             };
         }
+    }
+
+    /// <summary>Nom du mode de performance actif : il suit la valeur, comme dans le jeu.</summary>
+    private string? ModeName()
+    {
+        if (_car.ModeNames is not { Length: > 0 } names)
+        {
+            return null;
+        }
+
+        var index = (int)Math.Round(_values.GetValueOrDefault("active_performance_mode"));
+        return names[Math.Clamp(index, 0, names.Length - 1)];
     }
 
     private Dictionary<string, Reading> Readings()

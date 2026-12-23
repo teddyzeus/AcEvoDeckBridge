@@ -23,6 +23,7 @@
 
   <ItemGroup>
     <None Include="..\..\..\protocol\exemples\*.json" Link="exemples\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="fixtures\*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
