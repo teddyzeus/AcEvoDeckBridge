@@ -74,7 +74,8 @@ public sealed class TrayTests
             item.PerformClick();
         }
 
-        Assert.Equal(["assign", "config", "Icône : absent", "Lancement avec Windows : activé par le joueur.", "quit"], calls);
+        // Le journal suit la langue de Windows : français ici, anglais sur l'intégration continue.
+        Assert.Equal(["assign", "config", ConsoleText.Current.IconError("absent"), ConsoleText.Current.AutoStartChanged(true), "quit"], calls);
         Assert.NotNull(entry.Command);
         Assert.True(view.AutoStartItem.Checked);
 
