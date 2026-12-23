@@ -14,8 +14,9 @@ Version 0.2.5. The first public version was 0.2.4.
 
 | | |
 |---|---|
-| **Tested in the game** (Early Access, December 15 to 23, 2026, more than fifteen cars, from the Golf GTI Mk1 to the Ferrari SF25) | reading the shared memory: driving data, car settings and what each car allows; TC, ABS, brake bias, EBB, engine map, performance mode, ERS (except the deployment map, not confirmed yet), DRS, differentials and wipers; a target value for TC, ABS, brake bias and EBB; ignition, starter, pit limiter, headlights (pop-up ones too), flash, rain light, indicators, hazard lights, horn, cameras and looks; the key assignment assistant |
-| **Tested with the built-in demo only** | TC Cut and ESC (no car we tried let us change them) |
+| **Tested in the game** (Early Access, December 15 to 23, 2026, more than fifteen cars, from the Golf GTI Mk1 to the Ferrari SF25) | reading the shared memory: driving data, car settings and what each car allows; TC, ABS, brake bias, EBB, engine map, performance mode, ERS (except the deployment map), DRS and wipers; a target value for TC, ABS, brake bias and EBB; ignition, starter, pit limiter, headlights (pop-up ones too), flash, rain light, indicators, hazard lights, horn, cameras and looks; the key assignment assistant |
+| **Tried in the game, effect not confirmed yet** | ERS deployment map and differentials: keys sent, change not confirmed yet; ESC: tried on one car (Golf 8 GTI Clubsport), no effect, perhaps because its key was not assigned in the game |
+| **Tested with the built-in demo only** | TC Cut (no car we tried lets us change it) |
 | **Not tested yet** | online sessions, other versions of the game |
 
 Replays cannot be told apart in the game data: started from the main menu, a replay looks like the menu; started from the pause menu, it looks like the pause. Either way, the bridge sends nothing.
@@ -103,7 +104,7 @@ The game has no official way to receive commands, so the bridge presses keyboard
 | Cameras: driving, free onboard, track, helicopter, onboard | F1, F2, F3, F5, F6 |
 | Look left / back / right (hold) | Ctrl+Numpad 4 / 5 / 6 |
 
-**Check F1 to F6 first**, the only suggested keys without Ctrl+Shift: if your game already uses one of them for something else, pressing the Stream Deck key would trigger that instead. Choose another key in both places.
+**Check F1 to F6 first**, the only suggested keys without Ctrl: if your game already uses one of them for something else, pressing the Stream Deck key would trigger that instead. Choose another key in both places.
 
 A configuration file written by an older version keeps its keys: the bridge never replaces them. Before 0.2.3, ignition, starter, hazard lights, rain light and lights + were single letters (I, J, E, R, A).
 

@@ -6,7 +6,7 @@ Le manuel complet du plugin (touches, cadrans, réglages, dépannage) : [MANUEL.
 
 Il faut Windows 10 ou 11, 64 bits. Rien d'autre à installer.
 
-**État : version 0.2.5 (première version publique : 0.2.4).** Essayé en jeu du 15 au 23 décembre 2026 (accès anticipé), sur plus de quinze voitures, de la Golf GTI Mk1 à la Ferrari SF25 : la lecture des données (conduite, réglages, ce que chaque voiture permet) ; TC, ABS, répartition de freinage, EBB, cartographie, mode de performance, ERS (sauf la carte de déploiement, pas encore confirmée), DRS, différentiels et essuie-glaces ; une valeur cible de TC, d'ABS, de répartition et d'EBB ; le contact, le démarreur, le limiteur, les phares (rétractables compris), les appels, le feu de pluie, les clignotants, les feux de détresse, le klaxon, les caméras et les regards ; l'assistant d'assignation. Essayés seulement avec la démo intégrée : TC Cut et ESC (aucune voiture essayée n'a permis de les régler). Rien n'a encore été essayé en ligne.
+**État : version 0.2.5 (première version publique : 0.2.4).** Essayé en jeu du 15 au 23 décembre 2026 (accès anticipé), sur plus de quinze voitures, de la Golf GTI Mk1 à la Ferrari SF25 : la lecture des données (conduite, réglages, ce que chaque voiture permet) ; TC, ABS, répartition de freinage, EBB, cartographie, mode de performance, ERS (sauf la carte de déploiement), DRS et essuie-glaces ; une valeur cible de TC, d'ABS, de répartition et d'EBB ; le contact, le démarreur, le limiteur, les phares (rétractables compris), les appels, le feu de pluie, les clignotants, les feux de détresse, le klaxon, les caméras et les regards ; l'assistant d'assignation. Essayés en jeu, effet pas encore confirmé : la carte de déploiement ERS et les différentiels (touches envoyées, changement pas encore confirmé) ; l'ESC, sur une seule voiture (Golf 8 GTI Clubsport), sans effet, peut-être faute de touche assignée dans le jeu. Essayé seulement avec la démo intégrée : TC Cut (aucune voiture essayée n'a permis de le régler). Rien n'a encore été essayé en ligne.
 
 Un replay ne se distingue pas dans les données du jeu : lancé du menu principal, il ressemble au menu ; lancé du menu pause, à la pause. Dans les deux cas, le bridge n'envoie rien.
 
@@ -38,7 +38,7 @@ La version installée figure en tête du menu de l'icône, et dans les propriét
 
 Un clic droit donne la version, l'état, le dernier refus, **Afficher la fenêtre**, la configuration, le journal, **Lancer avec Windows** (décoché au départ, aussi dans la fenêtre) et **Quitter**. Lancé avec Windows, le bridge n'ouvre pas sa fenêtre. L'icône, la fenêtre, celle de la console et le journal sont en français si Windows est en français, en anglais sinon.
 
-<img src="images/menu-icone.png" width="294" alt="Menu du clic droit sur l’icône du bridge : version, état, dernier refus, Ouvrir la configuration, Ouvrir le journal, Lancer avec Windows, Quitter">
+<img src="images/menu-icone.png" width="198" alt="Menu du clic droit sur l’icône du bridge : version, état, dernier refus, Afficher la fenêtre, Ouvrir la configuration, Ouvrir le journal, Lancer avec Windows, Quitter">
 
 ## 2. Régler les touches dans ACE
 
@@ -49,7 +49,7 @@ Le jeu ne sait pas recevoir de commandes : le bridge appuie sur des touches du c
 3. Un contrôle a déjà une touche ? La garder, et choisir la même dans le plugin ou dans la configuration.
 4. En piste, **hors ligne**, essayer chaque touche.
 
-**Vérifier d'abord F1 à F6**, seules touches conseillées sans Ctrl + Maj : si ACE s'en sert déjà pour autre chose chez vous, choisissez-en une autre des deux côtés.
+**Vérifier d'abord F1 à F6**, seules touches conseillées sans Ctrl : si ACE s'en sert déjà pour autre chose chez vous, choisissez-en une autre des deux côtés.
 
 Une configuration écrite par une version précédente garde ses touches : le bridge ne les remplace jamais. Avant 0.2.3, contact, démarreur, feux de détresse, lumières de pluie et feux + étaient des lettres seules (I, J, E, R, A).
 

@@ -3,7 +3,7 @@
 Programme Windows qui relie Assetto Corsa EVO au plugin Stream Deck : il lit la mémoire partagée officielle du jeu, en lecture seule, et envoie au jeu les touches clavier demandées par le plugin. Il ne modifie ni le jeu ni ses réglages.
 
 - Protocole : [`../protocol/PROTOCOLE.md`](../protocol/PROTOCOLE.md).
-- État : version 0.2.5. Essayé en jeu du 2026-12-15 au 2026-12-23 sur plus de quinze voitures : lecture, commandes et valeurs cibles. Seulement en démo : TC Cut et ESC. Le replay n'est pas reconnaissable : il passe pour le menu ou pour la pause, et rien n'est envoyé.
+- État : version 0.2.5. Essayé en jeu du 2026-12-15 au 2026-12-23 sur plus de quinze voitures : lecture, commandes et valeurs cibles. Effet pas encore confirmé en jeu : déploiement ERS, différentiels (touches envoyées) et ESC (sans effet sur la Golf 8 GTI Clubsport, touche peut-être non assignée). Seulement en démo : TC Cut. Le replay n'est pas reconnaissable : il passe pour le menu ou pour la pause, et rien n'est envoyé.
 - Les commandes ci-dessous se lancent depuis la racine du dépôt.
 - Les commandes `dotnet` demandent le SDK .NET 8 ; l'exécutable autonome ne demande rien. Un seul bridge à la fois. Rien n'est lancé au démarrage de Windows, sauf si on coche la case prévue.
 

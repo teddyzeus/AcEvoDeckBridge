@@ -15,7 +15,7 @@ First public version: a free Windows program that connects Assetto Corsa EVO to 
 - Presses the keyboard keys you assigned in the game, only while you drive with the game in front, and checks the effect in the game data when there is one.
 - An icon near the clock, optional start with Windows, a demo without the game (`--demo`).
 - Not signed: Windows SmartScreen may show a warning, and Smart App Control blocks it. The README explains what to do and how to check the download.
-- Not tested online yet. TC Cut and ESC have only been tried in the demo.
+- Not tested online yet. TC Cut has only been tried in the demo; ESC was tried in the game on one car, without effect (its key was perhaps not assigned in the game).
 
 Changes since 0.2.3, which was never released:
 
