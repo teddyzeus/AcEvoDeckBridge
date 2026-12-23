@@ -30,6 +30,28 @@ if (options.Help || options.Version)
 
 // Lancé par un autre programme (tests, essai du plugin) : ni fenêtre, ni icône en démo, ni message à fermer.
 var automated = ConsoleWindow.IsRedirected;
+
+// Déjà lancé avec les mêmes réglages : l'autre montre sa fenêtre, celui-ci se ferme sans rien dire.
+using var instance = automated && options.Demo ? null : SingleInstance.Open(SingleInstance.NameFor(options));
+if (instance is { IsFirst: false })
+{
+    if (!automated)
+    {
+        if (!options.Background)
+        {
+            instance.AskToShow();
+        }
+
+        return 0;
+    }
+
+    instance.Dispose(); // Lancé par un autre programme : c'est le port qui tranche, comme avant.
+}
+
+// Avant toute fenêtre : textes et logo nets à tous les agrandissements de Windows.
+Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+Application.SetCompatibleTextRenderingDefault(false);
+
 var hasConsole = !automated && (options.Demo || options.ShowConsole) && ConsoleWindow.Open();
 if (automated)
 {
@@ -64,6 +86,7 @@ using var close = PosixSignalRegistration.Create(PosixSignal.SIGHUP, Quit);
 
 if (!host.Start())
 {
+    instance?.Dispose(); // Celui-ci ne tournera pas : il ne doit répondre à aucun autre.
     if (!automated)
     {
         MessageBox.Show(string.Format(TrayText.Current.PortBusy, port, log.FilePath), "AcEvoDeck Bridge", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -73,10 +96,40 @@ if (!host.Start())
 }
 
 // En démo, la case « Lancer avec Windows » est factice : rien n'est écrit dans le registre.
+var autoStart = new AutoStart(demo is null ? new RegistryRunEntry() : new MemoryRunEntry(), Environment.ProcessPath!);
+if (!automated && demo is null)
+{
+    try
+    {
+        if (autoStart.Upgrade())
+        {
+            log.Write(ConsoleText.Current.AutoStartUpgraded);
+        }
+    }
+    catch (Exception exception) when (exception is UnauthorizedAccessException or IOException or System.Security.SecurityException)
+    {
+        log.Write(ConsoleText.Current.IconError(exception.Message)); // Registre protégé : le bridge continue, la fenêtre s'ouvrira avec Windows.
+    }
+}
+
 using var tray = automated && demo is not null ? null : new Tray(new Tray.Commands(
     () => host.Summary, host.StopAssign, () => OpenInNotepad(config.FilePath), () => OpenInNotepad(log.FilePath),
-    new AutoStart(demo is null ? new RegistryRunEntry() : new MemoryRunEntry(), Environment.ProcessPath!),
+    autoStart,
     quit.Set, () => { host.StopCommands(); quit.Set(); }, log.Write));
+
+if (tray is not null)
+{
+    if (instance is { IsFirst: true })
+    {
+        instance.Listen(tray.ShowWindow);
+    }
+
+    // Double-clic du joueur : lui dire que le bridge tourne. Ni avec Windows, ni lancé par un autre programme.
+    if (!automated && !options.Background)
+    {
+        tray.ShowWindow();
+    }
+}
 
 static void OpenInNotepad(string path)
 {
@@ -105,10 +158,11 @@ else
     }
 }
 
+instance?.Dispose(); // Un bridge en train de se fermer ne répond plus aux autres.
 return 0;
 
 /// <summary>Options de la ligne de commande.</summary>
-internal sealed record Options(bool Demo, bool RealKeys, string Car, int? Port, string ConfigPath, bool ShowConsole, bool Help, bool Version = false)
+internal sealed record Options(bool Demo, bool RealKeys, string Car, int? Port, string ConfigPath, bool ShowConsole, bool Help, bool Version = false, bool Background = false)
 {
     /// <summary>Réponse à --version.</summary>
     public static string VersionLine => $"AcEvoDeck Bridge {BridgeHost.AppVersion}";
@@ -129,6 +183,7 @@ internal sealed record Options(bool Demo, bool RealKeys, string Car, int? Port, 
                 "--car" => options with { Car = Next() },
                 "--port" => options with { Port = int.TryParse(Next(), out var port) && port is >= 0 and <= 65535 ? port : throw new ArgumentException(text.InvalidPort) },
                 "--config" => options with { ConfigPath = Next() },
+                AutoStart.BackgroundOption => options with { Background = true },
                 "--help" or "-h" => options with { Help = true },
                 "--version" or "-v" => options with { Version = true },
                 var other => throw new ArgumentException(text.UnknownOption(other)),

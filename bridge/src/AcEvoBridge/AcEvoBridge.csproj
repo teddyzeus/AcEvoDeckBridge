@@ -9,7 +9,7 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <RootNamespace>AcEvoBridge</RootNamespace>
-    <Version>0.2.4</Version>
+    <Version>0.2.5</Version>
     <ApplicationIcon>AcEvoBridge.ico</ApplicationIcon>
     <AssemblyTitle>AcEvoDeck Bridge</AssemblyTitle>
     <Product>AcEvoDeck Bridge</Product>
@@ -22,9 +22,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Seule l'icône (Tray.cs) se sert de Windows Forms. -->
+    <!-- Seules l'icône (Tray.cs) et la fenêtre d'accueil (WelcomeWindow.cs) se servent de Windows Forms. -->
     <Using Remove="System.Windows.Forms" />
     <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Logo de la fenêtre d'accueil : la même image que l'icône du programme. -->
+    <EmbeddedResource Include="AcEvoBridge.ico" LogicalName="AcEvoBridge.ico" />
   </ItemGroup>
 
   <ItemGroup>

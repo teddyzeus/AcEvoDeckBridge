@@ -10,11 +10,11 @@ Free, open-source Windows program (MIT license) that connects **Assetto Corsa EV
 
 ## Status
 
-Version 0.2.4, first public version.
+Version 0.2.5. The first public version was 0.2.4.
 
 | | |
 |---|---|
-| **Tested in the game** (Early Access, December 15 to 23, 2026, more than fifteen cars, from the Golf GTI Mk1 to the Ferrari SF25) | reading the shared memory: driving data, car settings and what each car allows; TC, ABS, brake bias, EBB, engine map, performance mode, ERS, DRS, differentials and wipers; a target value for TC, ABS, brake bias and EBB; ignition, starter, pit limiter, headlights (pop-up ones too), flash, rain light, indicators, hazard lights, horn, cameras and looks; the key assignment assistant |
+| **Tested in the game** (Early Access, December 15 to 23, 2026, more than fifteen cars, from the Golf GTI Mk1 to the Ferrari SF25) | reading the shared memory: driving data, car settings and what each car allows; TC, ABS, brake bias, EBB, engine map, performance mode, ERS (except the deployment map, not confirmed yet), DRS, differentials and wipers; a target value for TC, ABS, brake bias and EBB; ignition, starter, pit limiter, headlights (pop-up ones too), flash, rain light, indicators, hazard lights, horn, cameras and looks; the key assignment assistant |
 | **Tested with the built-in demo only** | TC Cut and ESC (no car we tried let us change them) |
 | **Not tested yet** | online sessions, other versions of the game |
 
@@ -26,11 +26,11 @@ Feedback is welcome in the [issues](https://github.com/teddyzeus/AcEvoDeckBridge
 
 Requirements: Windows 10 or 11, 64-bit. Nothing else to install.
 
-1. On the [releases page](https://github.com/teddyzeus/AcEvoDeckBridge/releases), download `AcEvoBridge-0.2.4-win-x64.zip` and `SHA256SUMS.txt`. Your browser may say the file is not commonly downloaded: choose to keep it.
+1. On the [releases page](https://github.com/teddyzeus/AcEvoDeckBridge/releases), download `AcEvoBridge-0.2.5-win-x64.zip` and `SHA256SUMS.txt`. Your browser may say the file is not commonly downloaded: choose to keep it.
 2. Optional but recommended: check the zip. In PowerShell, in the download folder:
 
    ```powershell
-   Get-FileHash .\AcEvoBridge-0.2.4-win-x64.zip -Algorithm SHA256
+   Get-FileHash .\AcEvoBridge-0.2.5-win-x64.zip -Algorithm SHA256
    ```
 
    The result must be the first line of `SHA256SUMS.txt` (upper or lower case does not matter). If it differs, do not run the program: download it again.
@@ -38,7 +38,7 @@ Requirements: Windows 10 or 11, 64-bit. Nothing else to install.
 4. Start `AcEvoBridge.exe`. **Windows SmartScreen will probably say "Windows protected your PC"**: the program is not signed, because a code signing certificate is a paid yearly service. If the SHA-256 matched and you trust this project, choose *More info*, then *Run anyway*. Windows remembers it for this file. If you would rather not, you can [build it yourself](#build-it-yourself).
 
    **Blocked, with no *Run anyway*?** See [Smart App Control](#windows-11-smart-app-control).
-5. No window opens: the bridge is an icon near the clock, sometimes hidden behind the `^` arrow.
+5. A small window says that the bridge is running, with the status of the game and of the Stream Deck. You can close it: the bridge keeps running, as an icon near the clock, sometimes hidden behind the `^` arrow. To see the window again, double-click the icon or start the program again. To quit, right-click the icon.
 
 To check which version you have: right-click the icon (first line), or look at the file's *Properties*, *Details* tab.
 
@@ -49,7 +49,7 @@ To check which version you have: right-click the icon (first line), or look at t
 | green | ready |
 | purple | key assignment assistant active |
 
-Right-click the icon for the version, the status, the last refusal, the configuration, the log, **start with Windows** (off by default) and quit. The icon, the console window and the log are in French when Windows is in French, in English otherwise.
+Right-click the icon for the version, the status, the last refusal, the window, the configuration, the log, **start with Windows** (off by default, also in the window) and quit. Started with Windows, the bridge does not open its window. The icon, the window, the console window and the log are in French when Windows is in French, in English otherwise.
 
 Guide en français : [docs/installation-fr.md](docs/installation-fr.md).
 
@@ -115,7 +115,7 @@ The configuration is `%USERPROFILE%\AcEvoDeck\bridge.json`, created on first sta
 
 The essentials are below. Every key, dial, option and message is in the [user manual](https://github.com/teddyzeus/AcEvoDeckBridge/blob/main/docs/manuel/MANUAL.md).
 
-1. Install the AcEvoDeck plugin in the Stream Deck app: from the Elgato Marketplace, or by double-clicking the `.streamDeckPlugin` file. Its 14 actions appear in the actions list, under "AcEvoDeck". Supported devices: the 15-key Stream Deck and the XL, and, with their dials, the **Stream Deck +** and the **Stream Deck + XL**: seven of the actions also go on a dial (aids, brake bias, engine map, performance mode, ERS, differentials, wipers, headlights, indicators, ignition key). *The dials have not been tried on a real Stream Deck + yet.*
+1. Install the AcEvoDeck plugin in the Stream Deck app: from the Elgato Marketplace, or by double-clicking the `.streamDeckPlugin` file. Its 14 actions appear in the actions list, under "AcEvoDeck". Supported devices: the 15-key Stream Deck and the XL, and, with their dials, the **Stream Deck +** and the **Stream Deck + XL**: seven of the actions also go on a dial (aids, brake bias, engine map, performance mode, ERS, differentials, wipers, headlights, indicators, ignition key). The dials have been tried on a real Stream Deck +, not on a + XL.
 2. Install the profile: it comes with the plugin, and Stream Deck offers, when the plugin is installed, the **AcEvoDeck** profile (15 keys), **AcEvoDeck XL**, **AcEvoDeck +** (Stream Deck +: four pages of 8 keys and 4 dials) and **AcEvoDeck + XL** (the XL pages, with 6 dials per page). An existing AcEvoDeck profile is never replaced: the new one is added next to it. The profile is enough to get started.
 3. For a key of your own: drag an AcEvoDeck action onto a key, or click an existing key. Its settings appear below; the bridge must be running, the game can be closed.
 4. In these settings: the **Function**, the **Role** (+ key, − key, value only, target value…) and the **keyboard key**, the same as in the game. *Change*, then press the key; or *Recommended*; or a key from **F13 – F24**. The choice is saved in the bridge configuration and applies to every key that does the same thing.

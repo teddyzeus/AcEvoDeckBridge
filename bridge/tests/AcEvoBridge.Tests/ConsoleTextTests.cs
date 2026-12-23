@@ -34,7 +34,7 @@ public sealed class ConsoleTextTests
 
         Assert.StartsWith("Options :", Fr.Usage);
         Assert.StartsWith("Options:", En.Usage);
-        Assert.Equal(["--demo", "--car", "--real-keys", "--port", "--console", "--config", "--version", "--help"], OptionsOf(Fr.Usage));
+        Assert.Equal(["--demo", "--car", "--real-keys", "--port", "--console", "--config", "--background", "--version", "--help"], OptionsOf(Fr.Usage));
         Assert.Equal(OptionsOf(Fr.Usage), OptionsOf(En.Usage));
         Assert.Equal(Fr.Usage.Split('\n').Length, En.Usage.Split('\n').Length);
         Assert.Contains("fake game: no key is sent", En.Usage);
@@ -48,7 +48,7 @@ public sealed class ConsoleTextTests
         foreach (var (usage, column) in new[] { (En.Usage, 20), (Fr.Usage, 21) })
         {
             var lines = usage.Split('\n').Skip(1).ToArray();
-            Assert.Equal(9, lines.Length);
+            Assert.Equal(10, lines.Length);
             Assert.All(lines, line =>
             {
                 Assert.StartsWith("  ", line);

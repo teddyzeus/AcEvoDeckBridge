@@ -40,6 +40,7 @@ internal sealed class ConsoleText
           --port <numéro>    port, à la place de celui de la configuration
           --console          ouvre une fenêtre qui montre le journal (toujours ouverte en démo)
           --config <fichier> autre fichier de configuration
+          --background       n'ouvre pas la fenêtre d'accueil (lancement avec Windows)
           --version          écrit la version et quitte
           --help             cette aide
         """,
@@ -52,6 +53,7 @@ internal sealed class ConsoleText
           --port <number>   port, instead of the one in the configuration
           --console         opens a window that shows the log (always open in demo)
           --config <file>   another configuration file
+          --background      does not open the welcome window (start with Windows)
           --version         prints the version and quits
           --help            this help
         """);
@@ -269,6 +271,8 @@ internal sealed class ConsoleText
         T($"Icône indisponible, le bridge continue sans elle : {detail}", $"Icon unavailable, the bridge goes on without it: {detail}");
 
     public string IconError(string detail) => T($"Icône : {detail}", $"Icon: {detail}");
+
+    public string AutoStartUpgraded => T("Lancement avec Windows : inscription mise à jour, sans fenêtre au démarrage.", "Start with Windows: entry updated, no window at startup.");
 
     public string AutoStartChanged(bool enabled) => enabled
         ? T("Lancement avec Windows : activé par le joueur.", "Start with Windows: turned on by the player.")

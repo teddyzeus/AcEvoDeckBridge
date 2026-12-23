@@ -18,17 +18,19 @@ internal sealed record BridgeSummary(
 
     public string Problem(TrayText text) => LastProblem is { } note ? string.Format(text.LastProblem, text.Problem(note)) : text.NoProblem;
 
+    public string Link(TrayText text) => Clients == 0 ? text.NotConnected : text.Connected;
+
     public bool Ready => Status == GameStatus.Driving && Foreground && CommandsEnabled;
 
     /// <summary>Texte au survol ; Windows en accepte 127 caractères.</summary>
     public string Tooltip(TrayText text)
     {
-        var tooltip = $"AcEvoDeck{(Demo ? text.Demo : "")}\n{Assign(text) ?? State(text)}\n{(Clients == 0 ? text.NotConnected : text.Connected)}";
+        var tooltip = $"AcEvoDeck{(Demo ? text.Demo : "")}\n{Assign(text) ?? State(text)}\n{Link(text)}";
         return tooltip.Length <= 127 ? tooltip : tooltip[..126] + "…";
     }
 }
 
-/// <summary>Icône près de l'horloge, sur son propre thread. Elle n'envoie jamais de commande.</summary>
+/// <summary>Icône près de l'horloge et fenêtre d'accueil, sur son propre thread. Elle n'envoie jamais de commande.</summary>
 internal sealed class Tray : IDisposable
 {
     internal sealed record Commands(
@@ -40,6 +42,7 @@ internal sealed class Tray : IDisposable
     private readonly ManualResetEventSlim _ready = new();
     private ApplicationContext? _context;
     private Control? _invoker;
+    private TrayView? _view;
 
     public Tray(Commands commands)
     {
@@ -65,6 +68,7 @@ internal sealed class Tray : IDisposable
             using var view = new TrayView(_commands);
             SessionEndingEventHandler ending = (_, _) => _commands.SessionEnding();
             SystemEvents.SessionEnding += ending;
+            _view = view;
             _ready.Set();
             Application.Run(context);
             SystemEvents.SessionEnding -= ending;
@@ -79,17 +83,24 @@ internal sealed class Tray : IDisposable
         }
     }
 
-    public void Dispose()
+    /// <summary>Montre la fenêtre d'accueil, ou la ramène devant. Appelable de n'importe quel thread.</summary>
+    public void ShowWindow() => Post(() => _view?.ShowWindow());
+
+    private void Post(Action action)
     {
         try
         {
-            _invoker?.BeginInvoke(() => _context?.ExitThread());
+            _invoker?.BeginInvoke(action);
         }
         catch (InvalidOperationException)
         {
             // L'icône est déjà fermée.
         }
+    }
 
+    public void Dispose()
+    {
+        Post(() => _context?.ExitThread());
         _thread.Join(TimeSpan.FromSeconds(2));
     }
 }
@@ -109,6 +120,8 @@ internal sealed class TrayView : IDisposable
     public ToolStripMenuItem State { get; } = new() { Enabled = false };
     public ToolStripMenuItem Problem { get; } = new() { Enabled = false };
     public ToolStripMenuItem Assign { get; } = new();
+    public ToolStripMenuItem ShowItem { get; }
+    public WelcomeWindow Window { get; }
     public ToolStripMenuItem AutoStartItem => _autoStart;
 
     public TrayView(Tray.Commands commands)
@@ -116,10 +129,13 @@ internal sealed class TrayView : IDisposable
         _commands = commands;
         _text = commands.Text ?? TrayText.Current;
         _autoStart = new ToolStripMenuItem(_text.StartWithWindows, null, (_, _) => ToggleAutoStart());
+        ShowItem = new ToolStripMenuItem(_text.ShowWindow, null, (_, _) => ShowWindow());
+        Window = new WelcomeWindow(_text, ToggleAutoStart);
         Assign.Click += (_, _) => commands.StopAssign();
         Menu.Items.AddRange(
         [
             Version, State, Problem, Assign, new ToolStripSeparator(),
+            ShowItem,
             new ToolStripMenuItem(_text.OpenConfig, null, (_, _) => Try(commands.OpenConfig)),
             new ToolStripMenuItem(_text.OpenLog, null, (_, _) => Try(commands.OpenLog)),
             _autoStart, new ToolStripSeparator(),
@@ -128,9 +144,16 @@ internal sealed class TrayView : IDisposable
         Menu.Opening += (_, _) =>
         {
             Refresh();
-            Try(() => _autoStart.Checked = commands.AutoStart.Enabled);
+            RefreshAutoStart();
         };
         _icon.ContextMenuStrip = Menu;
+        _icon.MouseDoubleClick += (_, e) =>
+        {
+            if (e.Button == MouseButtons.Left)
+            {
+                ShowWindow();
+            }
+        };
         Refresh();
         _icon.Visible = true;
         _timer.Tick += (_, _) => Refresh();
@@ -146,6 +169,7 @@ internal sealed class TrayView : IDisposable
         Assign.Visible = assign is not null;
         Assign.Text = _text.Code == "fr" ? $"{assign} : {_text.Stop}" : $"{assign}: {_text.Stop}";
         _icon.Text = summary.Tooltip(_text);
+        Window.Refresh(summary);
 
         // Violet : assistant actif. Vert : prêt. Orange : jeu lancé, commandes refusées. Gris : jeu fermé.
         var color = assign is not null ? Color.MediumOrchid
@@ -161,11 +185,23 @@ internal sealed class TrayView : IDisposable
         }
     }
 
+    public void ShowWindow() => Try(() =>
+    {
+        Refresh();
+        RefreshAutoStart();
+        Window.Present();
+    });
+
+    private void RefreshAutoStart() => Try(() => ShowAutoStart(_commands.AutoStart.Enabled));
+
+    /// <summary>La même case, dans le menu et dans la fenêtre.</summary>
+    private void ShowAutoStart(bool enabled) => _autoStart.Checked = Window.AutoStart.Checked = enabled;
+
     private void ToggleAutoStart() => Try(() =>
     {
         var enabled = !_commands.AutoStart.Enabled;
         _commands.AutoStart.Enabled = enabled;
-        _autoStart.Checked = enabled;
+        ShowAutoStart(enabled);
         _commands.Log(ConsoleText.Current.AutoStartChanged(enabled));
     });
 
@@ -209,6 +245,7 @@ internal sealed class TrayView : IDisposable
     public void Dispose()
     {
         _timer.Dispose();
+        Window.Dispose();
         _icon.Visible = false;
         _icon.Icon?.Dispose();
         _icon.Dispose();

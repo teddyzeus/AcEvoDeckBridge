@@ -11,13 +11,32 @@ internal interface IRunEntry
 /// <summary>Case « Lancer avec Windows ». Décochée tant que le joueur ne la coche pas lui-même.</summary>
 internal sealed class AutoStart(IRunEntry entry, string exe)
 {
-    private string Command => $"\"{exe}\"";
+    /// <summary>Option de l'inscription : lancé avec Windows, le bridge n'ouvre pas sa fenêtre.</summary>
+    public const string BackgroundOption = "--background";
+
+    /// <summary>Inscription écrite par la 0.2.4, sans l'option : elle compte toujours comme cochée.</summary>
+    private string OldCommand => $"\"{exe}\"";
+
+    private string Command => $"{OldCommand} {BackgroundOption}";
 
     /// <summary>Faux aussi si l'inscription vise un autre exemplaire du bridge : cocher la case la corrige.</summary>
     public bool Enabled
     {
-        get => string.Equals(entry.Command, Command, StringComparison.OrdinalIgnoreCase);
+        get => entry.Command is { } current
+            && (current.Equals(Command, StringComparison.OrdinalIgnoreCase) || current.Equals(OldCommand, StringComparison.OrdinalIgnoreCase));
         set => entry.Command = value ? Command : null;
+    }
+
+    /// <summary>Case cochée avec la 0.2.4 : ajoute l'option à cette même inscription. N'inscrit jamais un bridge que le joueur n'a pas coché.</summary>
+    public bool Upgrade()
+    {
+        if (entry.Command is not { } current || !current.Equals(OldCommand, StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        entry.Command = Command;
+        return true;
     }
 }
 

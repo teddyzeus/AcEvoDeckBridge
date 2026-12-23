@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.5
+
+- A small window now opens when you start the bridge: it says the bridge is running, shows the status of the game and of the Stream Deck, and has the "start with Windows" box. Closing it does not quit the bridge, which stays near the clock.
+- Starting the program again while it is running shows that window instead of a "cannot open port" error. Double-clicking the icon, or *Show window* in its menu, does the same.
+- Started with Windows, the bridge does not open the window (new `--background` option). If you ticked "start with Windows" in 0.2.4, the entry is updated the first time you start 0.2.5 from the same folder.
+- The icon's menu is sharp on enlarged displays (150 %, 200 %).
+
 ## 0.2.4
 
 First public version: a free Windows program that connects Assetto Corsa EVO to the AcEvoDeck Stream Deck plugin.

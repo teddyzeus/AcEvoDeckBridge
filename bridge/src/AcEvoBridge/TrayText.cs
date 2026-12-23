@@ -12,28 +12,35 @@ internal sealed record ProblemNote(string Control, Outcome Outcome, string? Reas
 }
 
 /// <summary>
-/// Textes de l'icône et du message de port occupé : français si Windows est en français, anglais sinon.
+/// Textes de l'icône, de la fenêtre d'accueil et du message de port occupé : français si Windows est en français, anglais sinon.
 /// Le journal, la console et l'aide suivent la même règle : voir <see cref="ConsoleText"/>.
 /// </summary>
 internal sealed record TrayText(
     string Code, string Demo, string DemoPrefix, string Connected, string NotConnected, string NoProblem, string LastProblem,
     string OpenConfig, string OpenLog, string StartWithWindows, string Quit, string Stop, string PortBusy,
     string Closed, string Unsupported, string Menu, string Replay, string Paused, string Spectator, string NotForeground,
-    string CommandsOff, string Ready, string AssignLeft, string Yes, string No)
+    string CommandsOff, string Ready, string AssignLeft, string Yes, string No,
+    string Running, string CloseHint, string ShowWindow)
 {
     public static readonly TrayText French = new(
         "fr", " DÉMO", "DÉMO · ", "Stream Deck connecté", "Stream Deck non connecté", "Aucun refus", "Dernier refus, {0}",
         "Ouvrir la configuration", "Ouvrir le journal", "Lancer avec Windows", "Quitter", "arrêter",
         "Le bridge ne peut pas ouvrir le port {0}. Un autre bridge est sans doute déjà lancé : regardez les icônes près de l'horloge.\n\nDétails dans le journal :\n{1}",
         "Jeu fermé", "Version du jeu inconnue : commandes coupées", "Hors piste", "Replay", "Pause", "Voiture d'un autre",
-        "ACE n'est pas au premier plan", "Commandes coupées", "Prêt : {0}", "ASSIGNATION, encore {0}", "oui", "non");
+        "ACE n'est pas au premier plan", "Commandes coupées", "Prêt : {0}", "ASSIGNATION, encore {0}", "oui", "non",
+        "AcEvoDeck Bridge est lancé",
+        "Vous pouvez fermer cette fenêtre : le bridge continue de tourner, près de l'horloge (parfois derrière la flèche ^).",
+        "Afficher la fenêtre");
 
     public static readonly TrayText English = new(
         "en", " DEMO", "DEMO · ", "Stream Deck connected", "Stream Deck not connected", "No refusal", "Last refusal, {0}",
         "Open configuration", "Open log", "Start with Windows", "Quit", "stop",
         "The bridge cannot open port {0}. Another bridge is probably running already: look at the icons near the clock.\n\nDetails in the log:\n{1}",
         "Game closed", "Unknown game version: commands off", "Off track", "Replay", "Paused", "Someone else's car",
-        "ACE is not the active window", "Commands off", "Ready: {0}", "ASSIGNMENT, {0} left", "yes", "no");
+        "ACE is not the active window", "Commands off", "Ready: {0}", "ASSIGNMENT, {0} left", "yes", "no",
+        "AcEvoDeck Bridge is running",
+        "You can close this window: the bridge keeps running, near the clock (sometimes behind the ^ arrow).",
+        "Show window");
 
     /// <summary>Langue de l'affichage de Windows ; anglais pour toute langue autre que le français.</summary>
     public static TrayText For(CultureInfo culture) => culture.TwoLetterISOLanguageName == "fr" ? French : English;
