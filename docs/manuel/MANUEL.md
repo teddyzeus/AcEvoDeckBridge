@@ -228,7 +228,7 @@ Le XL reprend le 15 touches à l'identique en haut à gauche, puis ajoute trois 
 
 Le **Stream Deck +** (4 cadrans, 8 touches) et le **Stream Deck + XL** (6 cadrans, 36 touches) ont des cadrans, chacun avec un petit écran au-dessus. AcEvoDeck s'en sert : un cadran par réglage, avec son écran dessiné dans le style des touches (icône en couleur, cadre de la couleur du réglage, valeur, jauge entre les bornes de la voiture).
 
-> *Pas encore essayé sur un vrai Stream Deck + ou + XL, ni en jeu.* Tout ce qui est décrit ici a été vérifié sur le banc d'essai du plugin, bridge en démonstration. Restent **à vérifier** : la netteté des écrans, la cadence des cadrans tournés vite, le signe d'alerte de Stream Deck sur un écran, la bulle d'aide en français, un appui maintenu quand la page change ; en jeu, le comodo des clignotants (J-1, J-2), la vitesse de la file de crans (J-4) et le démarreur lancé par la clé (J-6). Les profils livrés **AcEvoDeck +** et **AcEvoDeck + XL** ont été écrits d'après le format des profils, pas exportés d'un appareil : leur import est aussi à vérifier.
+> Les cadrans ont été essayés et validés sur un vrai **Stream Deck +**. Le **Stream Deck + XL** et son profil livré n'ont été vérifiés que sur le banc d'essai du plugin, pas sur un vrai appareil.
 
 ### Poser une fonction sur un cadran
 

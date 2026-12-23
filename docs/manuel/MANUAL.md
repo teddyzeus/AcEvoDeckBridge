@@ -227,7 +227,7 @@ The XL repeats the 15-key layout as is in the top left, then adds three columns 
 
 The **Stream Deck +** (4 dials, 8 keys) and the **Stream Deck + XL** (6 dials, 36 keys) have dials, each with a small screen above it. AcEvoDeck uses them: one dial per setting, with its screen drawn in the style of the keys (colour icon, frame of the setting's colour, value, gauge between the car's limits).
 
-> *Not yet tried on a real Stream Deck + or + XL, nor in the game.* Everything in this section has been checked on the plugin's test bench, with the bridge in demo mode. Still **to be checked**: the sharpness of the screens, the speed of the dials when turned fast, the Stream Deck warning sign over a screen, the French help bubble, a held push when the page changes; in the game, the indicator stalk (J-1, J-2), the speed of the click queue (J-4) and the starter launched by the key (J-6). The supplied profiles **AcEvoDeck +** and **AcEvoDeck + XL** were written from the profile format, not exported from a device: their import is also to be checked.
+> The dials have been tried and approved on a real **Stream Deck +**. The **Stream Deck + XL** and its supplied profile have only been checked on the plugin's test bench, not on a real device.
 
 ### Putting a function on a dial
 
