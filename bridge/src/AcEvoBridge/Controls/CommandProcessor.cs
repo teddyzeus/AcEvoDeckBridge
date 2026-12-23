@@ -448,8 +448,14 @@ internal sealed class CommandProcessor : IDisposable
     }
 
     /// <summary>Valeur cible : un pas, sa relecture, puis le suivant. Le moindre imprévu arrête tout.</summary>
-    private void GoToTarget(TargetRun run, CommandRequest request, ControlDef control, Action<CommandResult> reply)
+    private void GoToTarget(TargetRun run, CommandRequest request, ControlDef control, Action<CommandResult> answer)
     {
+        // La cible est oubliée avant la réponse : le même appui, refait dès la réponse, relance la cible au lieu de l'arrêter.
+        Action<CommandResult> reply = result =>
+        {
+            EndRun(run);
+            answer(result);
+        };
         ControlState? first = null;
         string? reason;
         while (true)

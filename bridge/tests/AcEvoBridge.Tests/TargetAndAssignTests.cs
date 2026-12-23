@@ -131,6 +131,22 @@ public sealed partial class CommandTests
     }
 
     [Fact]
+    public void Le_meme_appui_des_la_reponse_relance_la_cible()
+    {
+        var results = new BlockingCollection<CommandResult>();
+        var request = new CommandRequest(1, "cible", "tc", "set", 9);
+        _controls.Ignore = true;
+        _processor.Submit(request, first =>
+        {
+            _processor.Submit(request, results.Add); // Pendant la réponse, avant que le bridge passe à la suite.
+            results.Add(first);
+        });
+        Assert.Equal((Outcome.NoEffect, null), Short(Take(results)));
+        Assert.Equal((Outcome.NoEffect, null), Short(Take(results)));
+        Assert.Equal(2, _controls.Downs);
+    }
+
+    [Fact]
     public void Un_nouvel_appui_arrete_la_cible_puis_s_execute()
     {
         var results = new BlockingCollection<CommandResult>();
