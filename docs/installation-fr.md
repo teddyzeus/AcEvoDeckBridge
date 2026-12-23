@@ -2,6 +2,8 @@
 
 Programme Windows gratuit qui relie Assetto Corsa EVO (ACE) au plugin Stream Deck AcEvoDeck. Projet indépendant, sans lien avec KUNOS Simulazioni, 505 Games ni Elgato.
 
+Le manuel complet du plugin (touches, cadrans, réglages, dépannage) : [MANUEL.md](https://github.com/teddyzeus/AcEvoDeckBridge/blob/main/docs/manuel/MANUEL.md).
+
 Il faut Windows 10 ou 11, 64 bits. Rien d'autre à installer.
 
 **État : version 0.2.4, première version publique.** Essayé en jeu du 15 au 23 décembre 2026 (accès anticipé), sur plus de quinze voitures, de la Golf GTI Mk1 à la Ferrari SF25 : la lecture des données (conduite, réglages, ce que chaque voiture permet) ; TC, ABS, répartition de freinage, EBB, cartographie, mode de performance, ERS, DRS, différentiels et essuie-glaces ; une valeur cible de TC, d'ABS, de répartition et d'EBB ; le contact, le démarreur, le limiteur, les phares (rétractables compris), les appels, le feu de pluie, les clignotants, les feux de détresse, le klaxon, les caméras et les regards ; l'assistant d'assignation. Essayés seulement avec la démo intégrée : TC Cut et ESC (aucune voiture essayée n'a permis de les régler). Rien n'a encore été essayé en ligne.

@@ -4,6 +4,10 @@ Free, open-source Windows program (MIT license) that connects **Assetto Corsa EV
 
 > Independent project, not affiliated with, endorsed by or supported by KUNOS Simulazioni, 505 Games or Elgato. Names are used only to say what the program works with.
 
+**User manual** (plugin, keys, dials, settings, troubleshooting): [English](https://github.com/teddyzeus/AcEvoDeckBridge/blob/main/docs/manuel/MANUAL.md) · [Français](https://github.com/teddyzeus/AcEvoDeckBridge/blob/main/docs/manuel/MANUEL.md)
+
+**On Windows 11, read this first:** [Smart App Control can block the bridge](#windows-11-smart-app-control).
+
 ## Status
 
 Version 0.2.4, first public version.
@@ -33,7 +37,7 @@ Requirements: Windows 10 or 11, 64-bit. Nothing else to install.
 3. Extract the zip into a folder of your choice, for example `Documents\AcEvoDeck Bridge`. It contains `AcEvoBridge.exe`, this guide, the license and the changelog.
 4. Start `AcEvoBridge.exe`. **Windows SmartScreen will probably say "Windows protected your PC"**: the program is not signed, because a code signing certificate is a paid yearly service. If the SHA-256 matched and you trust this project, choose *More info*, then *Run anyway*. Windows remembers it for this file. If you would rather not, you can [build it yourself](#build-it-yourself).
 
-   **Windows 11 Smart App Control.** If it is on, it blocks the bridge, which is not signed. Unlike SmartScreen, it offers no *Run anyway* and no exception for a single program. The only way is to turn it off: Windows Security > App & browser control > Smart App Control settings > Off. This lowers the protection of the whole computer, not just for the bridge: it is your choice. An up-to-date Windows 11 lets you turn it back on in the same place, without reinstalling Windows.
+   **Blocked, with no *Run anyway*?** See [Smart App Control](#windows-11-smart-app-control).
 5. No window opens: the bridge is an icon near the clock, sometimes hidden behind the `^` arrow.
 
 To check which version you have: right-click the icon (first line), or look at the file's *Properties*, *Details* tab.
@@ -48,6 +52,15 @@ To check which version you have: right-click the icon (first line), or look at t
 Right-click the icon for the version, the status, the last refusal, the configuration, the log, **start with Windows** (off by default) and quit. The icon, the console window and the log are in French when Windows is in French, in English otherwise.
 
 Guide en français : [docs/installation-fr.md](docs/installation-fr.md).
+
+## Windows 11: Smart App Control
+
+Smart App Control is a Windows 11 protection that blocks unsigned programs. **If it is on, it blocks the bridge**, because the bridge is not signed. Unlike SmartScreen, it offers no *Run anyway* and no exception for a single program.
+
+- **Check it**: Windows Security > App & browser control > Smart App Control settings.
+- **It is off**: nothing to do.
+- **It is on**: the only way to run the bridge is to choose **Off** on that page. This lowers the protection of the whole computer, not just for the bridge: it is your choice.
+- **To turn it back on**: an up-to-date Windows 11 lets you do it in the same place, without reinstalling Windows.
 
 ## Set up the keys
 
@@ -96,9 +109,11 @@ A configuration file written by an older version keeps its keys: the bridge neve
 
 The configuration is `%USERPROFILE%\AcEvoDeck\bridge.json`, created on first start, in English, with a comment naming each control. Save the file and the keys are active immediately. `""` means no key; `"commandsEnabled": false` makes the bridge read-only.
 
-**Windows blocks the bridge and offers no way to run it?** Smart App Control is on: see [Install](#install), step 4.
+**Windows blocks the bridge and offers no way to run it?** Smart App Control is on: see [Smart App Control](#windows-11-smart-app-control).
 
 ## Set up the plugin
+
+The essentials are below. Every key, dial, option and message is in the [user manual](https://github.com/teddyzeus/AcEvoDeckBridge/blob/main/docs/manuel/MANUAL.md).
 
 1. Install the AcEvoDeck plugin in the Stream Deck app: from the Elgato Marketplace, or by double-clicking the `.streamDeckPlugin` file. Its 14 actions appear in the actions list, under "AcEvoDeck". Supported devices: the 15-key Stream Deck and the XL, and, with their dials, the **Stream Deck +** and the **Stream Deck + XL**: seven of the actions also go on a dial (aids, brake bias, engine map, performance mode, ERS, differentials, wipers, headlights, indicators, ignition key). *The dials have not been tried on a real Stream Deck + yet.*
 2. Install the profile: it comes with the plugin, and Stream Deck offers, when the plugin is installed, the **AcEvoDeck** profile (15 keys), **AcEvoDeck XL**, **AcEvoDeck +** (Stream Deck +: four pages of 8 keys and 4 dials) and **AcEvoDeck + XL** (the XL pages, with 6 dials per page). An existing AcEvoDeck profile is never replaced: the new one is added next to it. The profile is enough to get started.
@@ -172,4 +187,4 @@ Untick "start with Windows" if you ticked it, quit the bridge, then delete the f
 
 ## License
 
-[MIT](LICENSE). The "AcEvoDeck" name, its icon and the Stream Deck plugin are not covered by this license. The executable includes the .NET runtime: see [third-party notices](THIRD-PARTY-NOTICES.md).
+[MIT](LICENSE). The "AcEvoDeck" name, its icon, the Stream Deck plugin and the user manual with its pictures (`docs/manuel/`) are not covered by this license. The executable includes the .NET runtime: see [third-party notices](THIRD-PARTY-NOTICES.md).
